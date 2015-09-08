@@ -1,1 +1,18 @@
-Welcome to the vNextBuild wiki!
+#Building the Build Tasks
+This repo uses the same structure as the [Microsoft VSO tasks repo](https://github.com/Microsoft/vso-agent-tasks). This means that the walkthroughs
+
+- [Deploying custom tasks](http://blog.devmatter.com/custom-build-tasks-in-vso/)
+- [Uploading a custom task](http://realalm.com/2015/07/31/uploading-a-custom-build-vnext-task/)
+ 
+provide good documentation for both the Microsoft repo and this one.
+## Build and deploy process for tasks ##
+1. Install Node.js and npm from [Node.js](http://node.js/).
+2. Install gulp by typing “npm install gulp -g”
+2. Clone the repo [https://github.com/rfennell/vNextBuild.git](https://github.com/rfennell/vNextBuild.git)
+2. In the root of the cloned repo run the command 'gulp' to build the tasks
+3. Install tfx by typing "npm install -g tfx-cli"
+4. Use tfx to upload the task to your TFS or VSO instance
+
+Remember that to use tfx you need to use alternate credentials on VSO or enable basic authentication if using TFS on premises ([see txi documentation](https://www.npmjs.com/package/tfx-cli))  
+  
+
