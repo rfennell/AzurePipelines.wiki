@@ -5,13 +5,17 @@ This repo uses the same structure as the [Microsoft VSO tasks repo](https://gith
 - [Uploading a custom task](http://realalm.com/2015/07/31/uploading-a-custom-build-vnext-task/)
  
 provide good documentation for both the Microsoft repo and this one.
-## Build and deploy process for tasks ##
+## Build tasks ##
 1. Install Node.js and npm from [Node.js](http://node.js/).
 2. Install gulp by typing “npm install gulp -g”
-2. Clone the repo [https://github.com/rfennell/vNextBuild.git](https://github.com/rfennell/vNextBuild.git)
-2. In the root of the cloned repo run the command 'gulp' to build the tasks
-3. Install tfx by typing "npm install -g tfx-cli"
-4. Use tfx to upload the task to your TFS or VSO instance
+3. Clone the repo [https://github.com/rfennell/vNextBuild.git](https://github.com/rfennell/vNextBuild.git)
+4. In the root of the cloned repo run the command 'gulp' to build the tasks
+5 - You should find the built versiosn in _build
+
+## Deploy tasks ##
+1. Install tfx by typing "npm install -g tfx-cli"
+2. Login to your TFS server "tfx login --auth-type basic" (you need the basic auth for on prem)
+5. Use tfx to upload the task to your instance "tfx build  tasks upload --task-path ./_builds/Task/MyTask"
 
 Remember that to use tfx you need to use alternate credentials on VSO or enable basic authentication if using TFS on premises ([see txi documentation](https://www.npmjs.com/package/tfx-cli))  
   
