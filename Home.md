@@ -17,6 +17,6 @@ provide good documentation for both the Microsoft repo and this one.
 2. Login to your TFS server "tfx login --auth-type basic" (you need the basic auth for on prem)
 5. Use tfx to upload the task to your instance "tfx build  tasks upload --task-path ./_builds/Task/MyTask"
 
-Remember that to use tfx you need to use alternate credentials on VSO or enable basic authentication if using TFS on premises ([see txi documentation](https://www.npmjs.com/package/tfx-cli))  
+Remember that to use tfx you need to use alternate credentials on VSO or enable basic authentication if using TFS on premises ([see tfx-cli documentation](https://www.npmjs.com/package/tfx-cli))  
   
 
