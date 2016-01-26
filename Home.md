@@ -6,11 +6,11 @@ This repo uses the same structure as the [Microsoft VSO tasks repo](https://gith
  
 provide good documentation for both the Microsoft repo and this one.
 ## Build tasks ##
-1. Install Node.js and npm from [Node.js](http://node.js/).
+1. Install Node.js and npm from [Node.js](https://nodejs.org/en/).
 2. Install gulp by typing “npm install gulp -g”
 3. Clone the repo [https://github.com/rfennell/vNextBuild.git](https://github.com/rfennell/vNextBuild.git)
 4. In the root of the cloned repo run the command 'gulp' to build the tasks
-5 - You should find the built versiosn in _build
+5 - You should find the built version in **_build**
 
 ## Deploy tasks ##
 1. Install tfx by typing "npm install -g tfx-cli"
@@ -19,4 +19,3 @@ provide good documentation for both the Microsoft repo and this one.
 
 Remember that to use tfx you need to use alternate credentials on VSO or enable basic authentication if using TFS on premises ([see tfx-cli documentation](https://www.npmjs.com/package/tfx-cli))  
   
-
