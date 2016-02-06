@@ -1,7 +1,7 @@
 ### StyleCop Runner Task ###
 A tasks to run [StyleCop 4.7.49.0](https://stylecop.codeplex.com/),
 
-This is a vNext Build task wrapper based on the PowerShell script discussed [the blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/04/03/Running-StyleCop-from-the-command-line-and-in-a-TFS-2015-vNext-build.aspx) using the wrapper assemblies in [this repo](https://github.com/rfennell/StyleCopCmdLine)
+This is a vNext Build task wrapper as discussed in [the blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/02/06/A-VSTS-vNext-build-task-to-run-StyleCop.aspx). It uses the wrapper assemblies for StyleCop that can be found in [the StyleCopCmdLine repo](https://github.com/rfennell/StyleCopCmdLine)
 
 The task takes the following arguments
 - TreatStyleCopViolationsErrorsAsWarnings - Treat StyleCop violations errors as warnings (default false).
