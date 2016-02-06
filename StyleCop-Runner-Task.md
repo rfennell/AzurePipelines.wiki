@@ -1,4 +1,13 @@
 ### StyleCop Runner Task ###
-A tasks to run StyleCop 4.7.49.0,
+A tasks to run [StyleCop 4.7.49.0](https://stylecop.codeplex.com/),
 
-This is a VNext Build task wrapper for the PowerShell script discussed [the blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/04/03/Running-StyleCop-from-the-command-line-and-in-a-TFS-2015-vNext-build.aspx) using the wrapper assemblies in [this repo](https://github.com/rfennell/StyleCopCmdLine)
+This is a vNext Build task wrapper based on the PowerShell script discussed [the blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2015/04/03/Running-StyleCop-from-the-command-line-and-in-a-TFS-2015-vNext-build.aspx) using the wrapper assemblies in [this repo](https://github.com/rfennell/StyleCopCmdLine)
+
+The task takes the following arguments
+- TreatStyleCopViolationsErrorsAsWarnings - Treat StyleCop violations errors as warnings (default false).
+And on the advanced panel
+- MaximumViolationCount - Maximum violations before analysis stops (default 1000)
+- CacheResults - Cache analysis results for reuse (default false)
+- ForceFullAnalysis - Force complete re-analysis (default true)
+- AdditionalAddInPath - Path to any custom rule sets folder, the directory cannot be a sub directory of current directory at runtime as this is automatically scanned. This folder must contain your custom DLL and the Stylecop.dll and Stylecop.csharp.cs
+- SettingsFile" - Path to single settings files to use (as opposed to settings.stylecop files in project folders)
