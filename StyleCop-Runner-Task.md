@@ -11,4 +11,4 @@ And on the advanced panel
 - CacheResults - Cache analysis results for reuse (default false)
 - ForceFullAnalysis - Force complete re-analysis (default true)
 - AdditionalAddInPath - Path to any custom rule sets folder, the directory cannot be a sub directory of current directory at runtime as this is automatically scanned. This folder must contain your custom DLL and the Stylecop.dll and Stylecop.csharp.cs
-- SettingsFile" - Path to single settings files to use (as opposed to settings.stylecop files in project folders)
+- SettingsFile - Path to single settings files to use (as opposed to settings.stylecop files in project folders)
