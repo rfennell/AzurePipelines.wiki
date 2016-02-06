@@ -5,6 +5,7 @@ This is a vNext Build task wrapper based on the PowerShell script discussed [the
 
 The task takes the following arguments
 - TreatStyleCopViolationsErrorsAsWarnings - Treat StyleCop violations errors as warnings (default false).
+
 And on the advanced panel
 - MaximumViolationCount - Maximum violations before analysis stops (default 1000)
 - CacheResults - Cache analysis results for reuse (default false)
