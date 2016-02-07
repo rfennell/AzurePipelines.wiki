@@ -15,9 +15,12 @@ provide good documentation for both the Microsoft repo and this one.
 ## Deploy tasks ##
 1. Install tfx by typing "npm install -g tfx-cli"
 2. Login to your TFS server "tfx login --auth-type basic" (you need the basic auth for on prem)
-      tfx login --auth-type basic --service-url http://server:8080/tfs --username administrator --password yourpwd
+
+`tfx login --auth-type basic --service-url http://server:8080/tfs --username administrator --password yourpwd`
+
 3. Use tfx to upload the task to your instance "tfx build tasks upload 
-      tfx build tasks upload --task-path .\_build\Tasks\StyleCop\ --overwrite
+
+`tfx build tasks upload --task-path .\_build\Tasks\StyleCop\ --overwrite`
 
 Remember that to use tfx you need to use alternate credentials on VSTS or enable basic authentication if using TFS on premises ([see tfx-cli documentation](https://www.npmjs.com/package/tfx-cli))  
   
