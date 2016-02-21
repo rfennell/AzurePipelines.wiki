@@ -1,3 +1,9 @@
 A task to install and run PowerShell Pester based tests 
+The task takes two parameters 
 
-Blog post documenting its usage to follow
+- The root folder to look for test scripts with the naming convention  *.tests.ps1. Defaults to $(Build.SourcesDirectory)\*
+- The results file name, defaults to $(Build.SourcesDirectory)\Test-Pester.XML
+
+The Pester task does not in itself upload the test results, it just throws and error if tests fails. It relies on the standard test results upload task. 
+
+For more details on usage see [this blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/02/21/Running-Pester-PowerShell-tests-in-the-VSTS-hosted-build-service1.aspx)
