@@ -9,8 +9,11 @@ provide good documentation for both the Microsoft repo and this one.
 1. Install Node.js and npm from [Node.js](https://nodejs.org/en/).
 2. Install gulp by typing “npm install gulp -g”
 3. Clone the repo [https://github.com/rfennell/vNextBuild.git](https://github.com/rfennell/vNextBuild.git)
-4. In the root of the cloned repo run the command 'gulp' to build the tasks
-5 - You should find the built version in **_build**
+4. In the root of the cloned repo run the command **gulp** to build the tasks
+   * If the gulp command cannot be found try closing and reopening the command prompt (so files are in the path) or try a local install of gulp “npm install gulp”
+   * If gulp runs but there is a error over a missing **del** function run the command “npm install” to add the missing base functions 
+5. You should find the built version in **_build**
+
 
 ## Deploy tasks ##
 1. Install tfx by typing "npm install -g tfx-cli"
