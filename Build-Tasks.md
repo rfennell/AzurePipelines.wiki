@@ -19,9 +19,9 @@ provide good documentation for both the Microsoft repo and this one.
 1. Install tfx by typing "npm install -g tfx-cli"
 2. Login to your TFS or VSTS server, you need the basic auth for on prem and a personal access token for VSTS
 
-`tfx login --auth-type basic --service-url http://server:8080/tfs --username youruid --password yourpwd`
+`tfx login --auth-type basic --service-url http://server:8080/tfs/defaultcollection --username youruid --password yourpwd`
 
-`tfx login --service-url https://mysite.visualstudio.com --token yourpersonalaccesstoken`
+`tfx login --service-url https://mysite.visualstudio.com/defaultcollection --token yourpersonalaccesstoken`
 
 3. Use tfx to upload the task to your instance, the --overwrite flag is useful during development as it allows you to replace the uploaded version without incrementing the version in the manifest. WARNING - if you have your own build agent (as opposed to the Microsoft hosted one, which a rebuild for each build) it will cache the old version of the task if the version is not incremented, you need to clear this cache by hand. It is in the task folder in the build agents folder structure.   
 
