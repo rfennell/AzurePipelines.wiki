@@ -1,3 +1,5 @@
+[See this blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/03/01/A-vNext-build-task-and-PowerShell-script-to-generate-release-notes-as-part-of-TFS-vNext-build.aspx) of more details on this task and its associated PowerShell script
+
 This task generates a markdown release notes file based on a template passed into the tool. The output report being something like the following:
 
 > Release notes for build SampleSolution.Master
