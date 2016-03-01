@@ -2,6 +2,7 @@
 - [Building the tasks in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)
 - [FileCopy task](https://github.com/rfennell/vNextBuild/wiki/FileCopy-Tasks)
 - [GetArtifactFromUncShare task](https://github.com/rfennell/vNextBuild/wiki/GetArtifactFromUncShare -Tasks)
+- [GenerateReleaseNotes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes -Tasks)
 - [Ms WebDeploy management tasks](https://github.com/rfennell/vNextBuild/wiki/MS-Web-Deploy-Management-Tasks)
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task)
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task)
