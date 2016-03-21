@@ -3,10 +3,10 @@ A set of tasks that are based on the sample script to version assemblies show in
 ). 
 
 They allow the setting of the version number in:
-- VersionAssemblies - sets the version in the assemblyinfocs or .vb
-- VersionVSIX - sets the version in the source.extension.vsixmanifest
-- VersionAPPX - sets the version in the Package.appxmanifest
-- VersionDacpac - sets the version in a SQL DACPAC 
+- VersionAssemblies - sets the version in the assemblyinfocs or .vb (run prior to build)
+- VersionVSIX - sets the version in the source.extension.vsixmanifest (run post build)
+- VersionAPPX - sets the version in the Package.appxmanifest (run post build)
+- VersionDacpac - sets the version in a SQL DACPAC (run post build)
 
 The task take two parameter
 - Source folder - the folder to scan for matching files (default to $(Build.SourcesDirectory))
