@@ -7,7 +7,7 @@
 - [GetArtifactFromUncShare task](https://github.com/rfennell/vNextBuild/wiki/GetArtifactFromUncShare -Tasks)
 - [Ms WebDeploy management tasks](https://github.com/rfennell/vNextBuild/wiki/MS-Web-Deploy-Management-Tasks)
 
-###Entensions
+###Extensions
 - [GenerateReleaseNotes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes -Tasks)
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task)
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task)
