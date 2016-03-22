@@ -1,5 +1,5 @@
 #Building the Build Tasks
-**This repo is being rebuild as the tasks are moved into extension package, over time the methods detailed in this page will be less important**
+**This repo is being rebuild as the tasks are moved into extension packages, over time the methods detailed in this page will be less important**
 
 This repo uses the same structure as the [Microsoft VSTS tasks repo](https://github.com/Microsoft/vso-agent-tasks). This means that the walkthroughs
 
