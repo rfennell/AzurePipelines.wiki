@@ -5,8 +5,8 @@ To get around this limitation this task wrappers Tmockrunner.exe, provided by Ty
 
 ###Requirements
 The following are required to make use of this task
-1. Typemock Isolator must be installed on the build agent VM 
-2. This means you need administrative access to the VM. THIS MEANS THIS TASK CANNOT BE USED WITH HOSTED AGENT, you must be using a private build agent
+- Typemock Isolator must be installed on the build agent VM 
+- This means you need administrative access to the VM. THIS MEANS THIS TASK CANNOT BE USED WITH HOSTED AGENT, you must be using a private build agent
 
 ###Setup
 This task takes all the same argument as the standard VSTest build task (as it will normally be used as direct replacement for the VSTest task), with the addition of the following parameters used to license TYpemock Isolator
