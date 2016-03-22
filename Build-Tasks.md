@@ -1,5 +1,7 @@
 #Building the Build Tasks
-This repo uses the same structure as the [Microsoft VSO tasks repo](https://github.com/Microsoft/vso-agent-tasks). This means that the walkthroughs
+**This repo is being rebuild as the tasks are moved into extension package, over time the methods detailed in this page will be less important**
+
+This repo uses the same structure as the [Microsoft VSTS tasks repo](https://github.com/Microsoft/vso-agent-tasks). This means that the walkthroughs
 
 - [Deploying custom tasks](http://blog.devmatter.com/custom-build-tasks-in-vso/)
 - [Uploading a custom task](http://realalm.com/2015/07/31/uploading-a-custom-build-vnext-task/)
