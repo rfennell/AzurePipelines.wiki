@@ -1,4 +1,6 @@
 ### StyleCop Runner Task ###
+This tasks is available in the [VSTS Marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-StyleCop-Task)
+
 A tasks to run [StyleCop 4.7.49.0](https://stylecop.codeplex.com/),
 
 This was originally a vNext Build task wrapper as discussed in [the blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/02/06/A-VSTS-vNext-build-task-to-run-StyleCop.aspx). It uses the wrapper assemblies for StyleCop that can be found in [the StyleCopCmdLine repo](https://github.com/rfennell/StyleCopCmdLine). This has since been moved into a [VSTS Extension](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-StyleCop-Task)
