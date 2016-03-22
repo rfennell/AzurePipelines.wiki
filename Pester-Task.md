@@ -1,3 +1,5 @@
+This task is available in the [VSTS Marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-PesterRunner-Task)
+
 A task to install and run PowerShell Pester based tests 
 The task takes two parameters 
 
