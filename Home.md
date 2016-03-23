@@ -9,9 +9,7 @@
 - [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks)
 - [File copier tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks)
-
-###Tasks
-- [Ms WebDeploy management tasks](https://github.com/rfennell/vNextBuild/wiki/MS-Web-Deploy-Management-Tasks)
+- [Settings transformation tasks](https://github.com/rfennell/vNextBuild/wiki/Settings-transformation-Tasks)
 
 ## Powershell Scripts ##
 The following PowerScripts can be called from the standard TFS vNext build Powershell task to wrapper other tools without the need to create a custom task
