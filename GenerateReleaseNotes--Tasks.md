@@ -22,6 +22,8 @@ This task generates a markdown release notes file based on a template passed int
 The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
 
 The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build.
+###Basic Template
+A [sample template file](https://github.com/rfennell/VSTSPowershell/blob/master/REST/templatedump.md) is shown below. It lists the build summary details and core details of each associated changeset/commit and work item.
 
     #Release notes for build $defname  
     **Build Number**  : $($build.buildnumber)    
@@ -39,6 +41,43 @@ The only real change from standard markdown is the use of the @@TAG@@ blocks to 
 * Note 1: We can return the builds startTime and/or finishTime, remember if you are running the template within an automated build the build by definition has not finished so the finishTime property is empty to can’t be parsed. This does not stop the generation of the release notes, but an error is logged in the build logs.
 * Note 2: We have some special handling in the @@CSLOOP@@ section, we include both the changesetid and the commitid values, only one of there will contain a value, the other is blank. Thus allowing the template to work for both GIT and TFVC builds.
 
+This give an output as follows
+
+> #Release notes for build Validate-ReleaseNotesTask.Master  
+> **Build Number**  : 20160325.12    
+> **Build started** : 25/03/16 09:07:47     
+> **Source Branch** : refs/heads/master  
+> ###Associated work items  
+> None
+> ###Associated change sets/commits  
+> * **ID 4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f** Added a more dump based    
+> * **ID 3205f570a9866be5b837f88660866741cc404716** Corrected content    
+
+### Template that 'dumps' out available values
+This version of the [template file](https://github.com/rfennell/VSTSPowershell/blob/master/REST/templatedump.md) that just dumps out all the available fields to help you find all the options open to you.
+
+    #Release notes for build $defname  
+    $($build)    
+    ###Associated work items  
+    @@WILOOP@@  
+    * $($widetail) 
+    @@WILOOP@@  
+    ###Associated change sets/commits  
+    @@CSLOOP@@  
+    * $($csdetail)    
+    @@CSLOOP@@   
+
+This give an output as follows
+
+> #Release notes for build Validate-ReleaseNotesTask.Master  
+> @{_links=; plans=System.Object[]; id=330; buildNumber=20160325.12; status=inProgress; queueTime=2016-03-25T09:07:44.7394253Z; startTime=2016-03-25T09:07:47.6398974Z; url=https://xxx.visualstudio.com/DefaultCollection/670b3a60-2021-47ab-a88b-d76ebd888a2f/_apis/build/Builds/330; definition=; buildNumberRevision=12; project=; uri=vstfs:///Build/Build/330; sourceBranch=refs/heads/master; sourceVersion=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; queue=; priority=normal; reason=manual; requestedFor=; requestedBy=; lastChangedDate=2016-03-25T09:07:47.317Z; lastChangedBy=; parameters={"system.debug":"false","BuildConfiguration":"release","BuildPlatform":"any cpu"}; orchestrationPlan=; logs=; repository=; keepForever=False}    
+> ###Associated work items  
+> None
+> ###Associated change sets/commits  
+> * @{treeId=70442c2d1cec4465105fa7169fa1261d533312b9; push=; commitId=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; author=; committer=; comment=Added a more dump based; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; _links=}    
+> * @{treeId=07a1d5b2ed943500667961e8af6c585d6834d1ae; push=; commitId=3205f570a9866be5b837f88660866741cc404716; author=; committer=; comment=Corrected content; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/3205f570a9866be5b837f88660866741cc404716; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/3205f570a9866be5b837f88660866741cc404716; _links=}    
+  
+###How the Template Works
 What is done behind the scenes is that each line of the template is evaluated as a line of PowerShell in turn, the in memory versions of the objects are used to provide the runtime values. The available objects to get data from at runtime are
 
 * $build – the build details returned by the REST call Get Build Details
@@ -47,8 +86,9 @@ What is done behind the scenes is that each line of the template is evaluated as
 * $changesets – the list of changeset/commit associated with the build build returned by the REST call Build Changes
 * $csdetail – the details of a given changeset/commit inside the loop by the REST call to Changes or Commit depending on whether it is a GIT or TFVC based build
 
-There is a [templatedump.md file in my in the PowerShell Scripts repo](https://github.com/rfennell/VSTSPowershell/blob/master/REST/templatedump.md) that just dumps out all the available fields  to help you find all the available options
-## Usage
+* Note 3: Take care when using the $workItems and $changesets objects. These can be empty/null, single instances or arrays depending upon the returned values from the VSTS REST API; hence their behaviour (due to the way PowerShell works) changes. If you always want to [enforce they are treated as arrays, even if only a single item](http://stackoverflow.com/questions/14085077/powershell-how-can-i-to-force-to-get-a-result-as-an-array-instead-of-object), use the for @($workItems).
+
+## Usage on a VSTS build workflow
 The build task needs to be built and uploaded as per the standard process detailed in the [Building the tasks in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)
 
 Once the tool is upload to your TFS or VSTS server it can be added to a build process.
