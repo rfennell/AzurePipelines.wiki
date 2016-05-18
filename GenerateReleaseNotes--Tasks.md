@@ -2,7 +2,7 @@
 
 This task is available as [an extension in the VSTS marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-GenerateReleaseNotes-Task)
 
-This task generates a markdown release notes file based on a template passed into the tool. The output report being something like the following:
+This task generates a markdown release notes file from either a VSTS/TFS build or release based on a markdown template passed into the tool. The output for a build based report being something like the following:
 
 > Release notes for build SampleSolution.Master
 > 
@@ -19,11 +19,14 @@ This task generates a markdown release notes file based on a template passed int
 > ID 8c3f8f9817606e48f37f8e6d25b5a212230d7a86 Start of the project
 
 ## The Template
+[A range of sample template files can be found here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
+
+### A Basic Build Template
 The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
 
 The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build.
 ###Basic Template
-A [sample template file](https://github.com/rfennell/VSTSPowershell/blob/master/REST/templatedump.md) is shown below. It lists the build summary details and core details of each associated changeset/commit and work item.
+A sample template for a build based report is shown below. It lists the build summary details and core details of each associated changeset/commit and work item.
 
     #Release notes for build $defname  
     **Build Number**  : $($build.buildnumber)    
@@ -39,7 +42,7 @@ A [sample template file](https://github.com/rfennell/VSTSPowershell/blob/master/
     @@CSLOOP@@   
 
 * Note 1: We can return the builds startTime and/or finishTime, remember if you are running the template within an automated build the build by definition has not finished so the finishTime property is empty to can’t be parsed. This does not stop the generation of the release notes, but an error is logged in the build logs.
-* Note 2: We have some special handling in the @@CSLOOP@@ section, we include both the changesetid and the commitid values, only one of there will contain a value, the other is blank. Thus allowing the template to work for both GIT and TFVC builds.
+* Note 2: We have some special handling in the @@CSLOOP@@ section, we include both the changesetid and the commitid values, only one of there will contain a value, the other is blank. Thus allowing the template to work for both GIT and TFVC builds. Also note if a Git commit is on a remote Git repo (not VSTS or TFS) then the details available are reduced.
 
 This give an output as follows
 
@@ -54,7 +57,7 @@ This give an output as follows
 > * **ID 3205f570a9866be5b837f88660866741cc404716** Corrected content    
 
 ### Template that 'dumps' out available values
-This version of the [template file](https://github.com/rfennell/VSTSPowershell/blob/master/REST/templatedump.md) that just dumps out all the available fields to help you find all the options open to you.
+This version of the template file dumps out all the available fields to help you find all the options open to you.
 
     #Release notes for build $defname  
     $($build)    
@@ -76,10 +79,16 @@ This give an output as follows
 > ###Associated change sets/commits  
 > * @{treeId=70442c2d1cec4465105fa7169fa1261d533312b9; push=; commitId=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; author=; committer=; comment=Added a more dump based; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; _links=}    
 > * @{treeId=07a1d5b2ed943500667961e8af6c585d6834d1ae; push=; commitId=3205f570a9866be5b837f88660866741cc404716; author=; committer=; comment=Corrected content; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/3205f570a9866be5b837f88660866741cc404716; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/3205f570a9866be5b837f88660866741cc404716; _links=}    
+
+### Release Templates
+Release templates are identical to a build template with an extra @@BUILDLOOP@@ tag
+
+[See of sample template files](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
   
-###How the Template Works
+##How the Template Works
 What is done behind the scenes is that each line of the template is evaluated as a line of PowerShell in turn, the in memory versions of the objects are used to provide the runtime values. The available objects to get data from at runtime are
 
+* $release – the release details returned by the REST call Get Release Details
 * $build – the build details returned by the REST call Get Build Details
 * $workItems – the list of work items associated with the build returned by the REST call Build Work Items
 * $widetail – the details of a given work item inside the loop returned by the REST call Get Work Item
@@ -95,7 +104,10 @@ Once the tool is upload to your TFS or VSTS server it can be added to a build pr
 The task takes two parameters
 
 * The output file name which defaults to $(Build.ArtifactStagingDirectory)\releasenotes.md
+* Whether to load the template from a file in source control (the default) or as an inline string parameter
 * The template file name, which should point to a file in source control.
+* Or the inline template
+
 There is no need to pass credentials, this is done automatically
 
 When run you should expect to see a build logs as below and a releases notes file in your drops location.
