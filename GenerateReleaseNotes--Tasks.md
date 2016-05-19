@@ -1,4 +1,4 @@
-[See this blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/03/01/A-vNext-build-task-and-PowerShell-script-to-generate-release-notes-as-part-of-TFS-vNext-build.aspx) of more details on this task and its associated PowerShell script
+[See this original blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/03/01/A-vNext-build-task-and-PowerShell-script-to-generate-release-notes-as-part-of-TFS-vNext-build.aspx) of more details on this task and its associated PowerShell script it was developed from.
 
 This task is available as [an extension in the VSTS marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-GenerateReleaseNotes-Task)
 
@@ -18,14 +18,14 @@ This task generates a markdown release notes file from either a VSTS/TFS build o
 > ID bf9be94e61f71f87cb068353f58e860b982a2b4b Added a template
 > ID 8c3f8f9817606e48f37f8e6d25b5a212230d7a86 Start of the project
 
-## The Template
+## Template Usage
 [A range of sample template files can be found here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
 
-### A Basic Build Template
 The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
 
 The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build.
-###Basic Template
+
+### A Basic Build Template 
 A sample template for a build based report is shown below. It lists the build summary details and core details of each associated changeset/commit and work item.
 
     #Release notes for build $defname  
@@ -83,27 +83,47 @@ This give an output as follows
 ### Release Templates
 Release templates are identical to a build template with an extra @@BUILDLOOP@@ tag
 
-[See of sample template files](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
+    #Release notes for release $defname
+    **Release Number**  : $($release.name)    
+    **Release completed** $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$release.modifiedOn) 
+
+    ##Builds  
+    @@BUILDLOOP@@
+    ###$($build.definition.name) 
+    #Release notes for build $defname  
+    **Build Number**  : $($build.buildnumber)    
+    **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)     
+    **Source Branch** : $($build.sourceBranch)  
+    ###Associated work items  
+    @@WILOOP@@  
+    * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title') 
+    @@WILOOP@@  
+    ###Associated change sets/commits  
+    @@CSLOOP@@  
+    * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)    
+    @@CSLOOP@@   
+
+    ----------
+
+    @@BUILDLOOP@@
+
+[For sample template files click here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
   
 ##How the Template Works
 What is done behind the scenes is that each line of the template is evaluated as a line of PowerShell in turn, the in memory versions of the objects are used to provide the runtime values. The available objects to get data from at runtime are
 
-* $release – the release details returned by the REST call Get Release Details
-* $build – the build details returned by the REST call Get Build Details
-* $workItems – the list of work items associated with the build returned by the REST call Build Work Items
-* $widetail – the details of a given work item inside the loop returned by the REST call Get Work Item
-* $changesets – the list of changeset/commit associated with the build build returned by the REST call Build Changes
-* $csdetail – the details of a given changeset/commit inside the loop by the REST call to Changes or Commit depending on whether it is a GIT or TFVC based build
-
-* Note 3: Take care when using the $workItems and $changesets objects. These can be empty/null, single instances or arrays depending upon the returned values from the VSTS REST API; hence their behaviour (due to the way PowerShell works) changes. If you always want to [enforce they are treated as arrays, even if only a single item](http://stackoverflow.com/questions/14085077/powershell-how-can-i-to-force-to-get-a-result-as-an-array-instead-of-object), use the for @($workItems).
+* $release – the release details returned by the REST call Get Release Details (only available for release based usage of the task)
+* $build – the build details returned by the REST call Get Build Details. If used within a release, as opposed to a build, this is set to each build within the @@BUILDLOOP@@ block. For build based release notes it is set once. 
+* $widetail – the details of a given work item inside the loop returned by the REST call Get Work Item (within the @@WILOOP@@@ block)
+* $csdetail – the details of a given changeset/commit inside the loop by the REST call to Changes or Commit depending on whether it is a GIT or TFVC based build (within the @@CSLOOP@@@ block)
 
 ## Usage on a VSTS build workflow
 The build task needs to be built and uploaded as per the standard process detailed in the [Building the tasks in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)
 
 Once the tool is upload to your TFS or VSTS server it can be added to a build process.
-The task takes two parameters
+The task takes three parameters
 
-* The output file name which defaults to $(Build.ArtifactStagingDirectory)\releasenotes.md
+* The output file name. Recommended to use $(Build.ArtifactStagingDirectory)\releasenotes.md for build based usage (so the file ends in the build drops) and to use $(System.DefaultWorkingDirectory)\releasenotes.md for release based usage (you need to consider where to send this files in the end, as there is no concept of a release drop location)
 * Whether to load the template from a file in source control (the default) or as an inline string parameter
 * The template file name, which should point to a file in source control.
 * Or the inline template
