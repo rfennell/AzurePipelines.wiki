@@ -123,7 +123,7 @@ The build task needs to be built and uploaded as per the standard process detail
 Once the tool is upload to your TFS or VSTS server it can be added to a build process.
 The task takes three parameters
 
-* The output file name. Recommended to use $(Build.ArtifactStagingDirectory)\releasenotes.md for build based usage (so the file ends in the build drops) and to use $(System.DefaultWorkingDirectory)\releasenotes.md for release based usage (you need to consider where to send this files in the end, as there is no concept of a release drop location)
+* The output file name. Recommended to use **$(Build.ArtifactStagingDirectory)\releasenotes.md** for build based usage (so the file ends in the build drops) and to use **$(System.DefaultWorkingDirectory)\releasenotes.md** for release based usage (you need to consider where to send this files in the end, as there is no concept of a release drop location)
 * Whether to load the template from a file in source control (the default) or as an inline string parameter
 * The template file name, which should point to a file in source control.
 * Or the inline template
