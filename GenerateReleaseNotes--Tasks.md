@@ -18,7 +18,7 @@ This task generates a markdown release notes file from either a VSTS/TFS build o
 > ID bf9be94e61f71f87cb068353f58e860b982a2b4b Added a template
 > ID 8c3f8f9817606e48f37f8e6d25b5a212230d7a86 Start of the project
 
-## Template Usage
+## Description of Types of Template
 [A range of sample template files can be found here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
 
 The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
@@ -121,13 +121,26 @@ What is done behind the scenes is that each line of the template is evaluated as
 The build task needs to be built and uploaded as per the standard process detailed in the [Building the tasks in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)
 
 Once the tool is upload to your TFS or VSTS server it can be added to a build process.
-The task takes three parameters
+The task can be used in two ways
+
+### A template file stored in source control
+In this form the task takes three parameters
+
+![Inline usage](https://github.com/rfennell/vNextBuild/wiki/ReleaseNotesFile.png)
 
 * The output file name. Recommended to use **$(Build.ArtifactStagingDirectory)\releasenotes.md** for build based usage (so the file ends in the build drops) and to use **$(System.DefaultWorkingDirectory)\releasenotes.md** for release based usage (you need to consider where to send this files in the end, as there is no concept of a release drop location)
 * Whether to load the template from a file in source control (the default) or as an inline string parameter
 * The template file name, which should point to a file in source control.
-* Or the inline template
 
-There is no need to pass credentials, this is done automatically
+### A template file is provided as an inline parameter
+In this form the task takes three parameters
+
+![Inline usage](https://github.com/rfennell/vNextBuild/wiki/ReleaseNotesInLine.png)
+
+* The output file name. Recommended to use **$(Build.ArtifactStagingDirectory)\releasenotes.md** for build based usage (so the file ends in the build drops) and to use **$(System.DefaultWorkingDirectory)\releasenotes.md** for release based usage (you need to consider where to send this files in the end, as there is no concept of a release drop location)
+* Whether to load the template from a file in source control (the default) or as an inline string parameter
+* The template text is entered as text as a parameter in the task.
+
+In both usage for there is no need to pass credentials, this is done automatically
 
 When run you should expect to see a build logs as below and a releases notes file in your drops location.
