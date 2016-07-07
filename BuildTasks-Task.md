@@ -5,15 +5,15 @@ A set of tasks to manage builds, these tasks be called from a release pipeline.
 
 ## Included Tasks
 ### Build Retension Task
-This task sets the 'keep foreverer' retension flag on a build. It takes one parameter, the build selection mode 
+This task sets the 'keep forever' retension flag on a build. It takes one parameter, the build selection mode 
 
 * Select only the primary build associated with the release (default)
 * All the build artifacts associated with the release
 
-### Update Build Yariable Task
+### Update Build Variable Task
 This task allows a variable to be set in a build definition. 
 
-The prime use of this task is envisaged to be the updating of a variable that specificies a version number that needs to be incemented when a release occurs.
+The prime use of this task is envisaged to be the updating of a variable that specificies a version number that needs to be incremented when a release occurs.
 
 It uses the following parameters
 
