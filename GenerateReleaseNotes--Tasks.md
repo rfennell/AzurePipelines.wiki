@@ -140,7 +140,7 @@ In this form the task takes three parameters
 * The output file name. Recommended to use **$(Build.ArtifactStagingDirectory)\releasenotes.md** for build based usage (so the file ends in the build drops) and to use **$(System.DefaultWorkingDirectory)\releasenotes.md** for release based usage (you need to consider where to send this files in the end, as there is no concept of a release drop location)
 * Whether to load the template from a file in source control (the default) or as an inline string parameter
 * The template text is entered as text as a parameter in the task.
+* (Advanced) Use default credentials - default is false so the build services personal access token is automatically used. If true the credentials of local account the agent is running as are used (only usually used on-prem)
 
-In both usage for there is no need to pass credentials, this is done automatically
 
 When run you should expect to see a build logs as below and a releases notes file in your drops location.
