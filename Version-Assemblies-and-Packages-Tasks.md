@@ -13,6 +13,7 @@ All these tasks take at least two parameters, which are both defaulted
 * Path to files to version: Defaults to $(Build.SourcesDirectory)
 * Version number: Defaults to $(Build.BuildNumber)
 * [Advanced] Version Regex: The filter used to extract the version number from the build. 
+* [Output] Version number used variable name: The name of a variable to store the extracted version number from the build. 
 
 The DACPAC versioner also takes the following Advanced option
 
