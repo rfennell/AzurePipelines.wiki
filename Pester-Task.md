@@ -9,4 +9,4 @@ The task takes two parameters
 
 The Pester task does not in itself upload the test results, it just throws and error if tests fails. It relies on the standard test results upload task. 
 
-For more details on usage see [this blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/02/21/Running-Pester-PowerShell-tests-in-the-VSTS-hosted-build-service1.aspx)
+For more details on usage see [this blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/02/21/Running-Pester-PowerShell-tests-in-the-VSTS-hosted-build-service1)
