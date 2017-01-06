@@ -1,4 +1,4 @@
-[See this original blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/03/01/A-vNext-build-task-and-PowerShell-script-to-generate-release-notes-as-part-of-TFS-vNext-build.aspx) of more details on this task and its associated PowerShell script it was developed from.
+[See this original blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/03/01/A-vNext-build-task-and-PowerShell-script-to-generate-release-notes-as-part-of-TFS-vNext-build) of more details on this task and its associated PowerShell script it was developed from.
 
 This task is available as [an extension in the VSTS marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-GenerateReleaseNotes-Task)
 
