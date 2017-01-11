@@ -149,6 +149,8 @@ In this form the task takes three parameters
 * (Advanced) Generate release notes for only primary release artifact, default is False (release mode only)
 * (Advanced) Generate release notes for only the release that contains the task, do not scan past releases, default is True (release mode only)
 * (Advanced) Name of the release stage to look for the last successful release in, default to empty value so uses the current stage of the release that the task is running in (release mode, when scanning past build only)
+* (Outputs) Optional: Name of the variable that markdown contents will be copied into for use in other tasks
+
 
 
 When run you should expect to see a build logs as below and a releases notes file in your drops location.
