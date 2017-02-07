@@ -2,7 +2,9 @@
 
 This task is available as [an extension in the VSTS marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-GenerateReleaseNotes-Task)
 
-This task generates a markdown release notes file from either a VSTS/TFS build or release based on a markdown template passed into the tool. The output for a build based report being something like the following:
+This task generates a release notes file as part of a VSTS/TFS Build and/or Release pipeline. Most of the samples in this WIKI generate Markdown but it also possible to generate other formats such as HTML with appropriate templates.
+
+The output for a build based report using Markdown might be something like the following:
 
 > Release notes for build SampleSolution.Master
 > 
@@ -21,7 +23,7 @@ This task generates a markdown release notes file from either a VSTS/TFS build o
 ## Description of Types of Template
 [A range of sample template files can be found here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
 
-The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
+The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file (or other format of your choice) with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
 
 The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build.
 
