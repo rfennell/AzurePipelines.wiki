@@ -30,15 +30,15 @@ The only real change from standard markdown is the use of the @@TAG@@ blocks to 
 ### A Basic Build Template 
 A sample template for a build based report is shown below. It lists the build summary details and core details of each associated changeset/commit and work item.
 
-    #Release notes for build $defname  
+    # Release notes for build $(Build.DefinitionName)   
     **Build Number**  : $($build.buildnumber)    
     **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)     
     **Source Branch** : $($build.sourceBranch)  
-    ###Associated work items  
+    ### Associated work items  
     @@WILOOP@@  
     * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title') 
     @@WILOOP@@  
-    ###Associated change sets/commits  
+    ### Associated change sets/commits  
     @@CSLOOP@@  
     * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)    
     @@CSLOOP@@   
@@ -61,13 +61,13 @@ This give an output as follows
 ### Template that 'dumps' out available values
 This version of the template file dumps out all the available fields to help you find all the options open to you.
 
-    #Release notes for build $defname  
+    # Release notes for build $(Build.DefinitionName) 
     $($build)    
-    ###Associated work items  
+    ### Associated work items  
     @@WILOOP@@  
     * $($widetail) 
     @@WILOOP@@  
-    ###Associated change sets/commits  
+    ### Associated change sets/commits  
     @@CSLOOP@@  
     * $($csdetail)    
     @@CSLOOP@@   
@@ -85,17 +85,17 @@ This give an output as follows
 ### Release Templates
 Release templates are identical to a build template with an extra @@BUILDLOOP@@ tag
 
-    #Release notes for release $defname
+    # Release notes for release $(Build.DefinitionName) 
     **Release Number**  : $($release.name)
     **Release completed** $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$release.modifiedOn) 
 
     **Changes since last successful release to '$stagename'**
     **Including releases:**    $(($releases | select-object -ExpandProperty name) -join ", " )   
 
-    ##Builds  
+    ## Builds  
     @@BUILDLOOP@@
     ###$($build.definition.name) 
-    #Release notes for build $defname  
+    # Release notes for build $defname  
     **Build Number**  : $($build.buildnumber)    
     **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)     
     **Source Branch** : $($build.sourceBranch)  
@@ -103,7 +103,7 @@ Release templates are identical to a build template with an extra @@BUILDLOOP@@ 
     @@WILOOP@@  
     * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title') 
     @@WILOOP@@  
-    ###Associated change sets/commits  
+    ### Associated change sets/commits  
     @@CSLOOP@@  
     * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)    
     @@CSLOOP@@   
