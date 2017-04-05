@@ -1,8 +1,8 @@
-##Contents
+## Contents
 - [Building the tasks in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)
 - [Building the extensions in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Extensions)
 
-###Extensions
+### Extensions
 - [Build utilities tasks] (https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task)
 - [GenerateReleaseNotes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes -Tasks)
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task)
