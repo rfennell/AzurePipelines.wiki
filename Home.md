@@ -3,8 +3,9 @@
 - [Building the extensions in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Extensions)
 
 ### Extensions
-- [Build utilities tasks] (https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task)
-- [GenerateReleaseNotes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes -Tasks)
+- [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task)
+- [GenerateReleaseNotes task (Original PowerShell Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks)
+- [GenerateReleaseNotes task (Newer Node Based)](https://github.com/rfennell/vNextBuild/wiki/XmlFileUpdateTask--Tasks)
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task)
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task)
 - [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task)
