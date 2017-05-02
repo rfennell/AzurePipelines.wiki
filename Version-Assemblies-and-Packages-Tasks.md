@@ -3,11 +3,13 @@ A set of tasks based on the versioning sample script to version stamping assembl
 ). These allow versioning of 
 
 * VersionAssemblies - sets the version in the assemblyinfo.cs or .vb (used pre build)
+* VersionDotNetCoreAssemblies - sets the version in the *.csproj (used pre build)
 * VersionAPPX - sets the version in the Package.appxmanifest (used pre build)
 * VersionVSIX - sets the version in the source.extension.vsixmanifest (used pre build)
 * VersionDacpac - sets the version in a SQL DACPAC (used post build)
 * VersionNuspec - sets the version in a Nuget Nuspec file (used pre packing)
 * VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In 
+* [VersionWix](WixVersioning) - sets the version in a Wix Project 
 
 All these tasks take at least two parameters, which are both defaulted
 
@@ -16,7 +18,7 @@ All these tasks take at least two parameters, which are both defaulted
 * [Advanced] Version Regex: The filter used to extract the version number from the build. Default to '\d+\.\d+\.\d+\.\d+'
 * [Output] OutputVersion: Outputs the actual version number extracted from build number. 
 
-The Assembly versioner also takes the following Advanced option
+The Assembly & DotNet Core versioner also takes the following Advanced option
 
 * [Advanced] Field: The name of the version field to update, if blank updates all. Default is empty
 
@@ -34,3 +36,4 @@ The VSIX versioner also tasks the following parameters
 * If the versionumber parameter is treated as a version number or a build number (from which the version needs to be extracted)
 * If the discovered version should be trimmed to 2 digit field
 
+The [Wix Versioning has it down documentation](WixVersioning) as it relies on a specfic project structure
