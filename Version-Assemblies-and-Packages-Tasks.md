@@ -9,7 +9,7 @@ A set of tasks based on the versioning sample script to version stamping assembl
 * VersionDacpac - sets the version in a SQL DACPAC (used post build)
 * VersionNuspec - sets the version in a Nuget Nuspec file (used pre packing)
 * VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In 
-* [VersionWix](WixVersioning) - sets the version in a Wix Project 
+* [VersionWix](Wix-Versioning) - sets the version in a Wix Project 
 
 All these tasks take at least two parameters, which are both defaulted
 
@@ -36,4 +36,4 @@ The VSIX versioner also tasks the following parameters
 * If the versionumber parameter is treated as a version number or a build number (from which the version needs to be extracted)
 * If the discovered version should be trimmed to 2 digit field
 
-The [Wix Versioning has it down documentation](WixVersioning) as it relies on a specfic project structure
+The [Wix Versioning has it down documentation](Wix-Versioning) as it relies on a specfic project structure
