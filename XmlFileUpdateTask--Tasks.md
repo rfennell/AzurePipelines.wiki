@@ -4,7 +4,7 @@ This task edits the value if an attribute in a XML file based on a XPath filter
 
 The prime use for this is to set environment specific value in web.config or app.config files
 
-###Usage
+### Usage
 
 - Filename e.g. $(SYSTEM.ARTIFACTSDIRECTORY)\myfile.dll.config [can include wildcards $(SYSTEM.ARTIFACTSDIRECTORY)\*.config]
 - XPath e.g. /configuration/appSettings/add[@key='A variable']
