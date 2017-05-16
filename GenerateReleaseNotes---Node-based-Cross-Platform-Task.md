@@ -71,3 +71,7 @@ The task takes three parameters
 * (Outputs) Optional: Name of the variable that markdown contents will be copied into for use in other tasks
 
 Using the settings for the output file shown above, the release notes will be created in the specified folder, and will probably need be copied by a task such as 'Publish Artifacts' to your final required location.
+
+## Troubleshooting
+
+If you are using this extension with on-premise TFS, you must turn BASIC authentication off in the TFS website.  More information can be found [here](https://blogs.blackmarble.co.uk/blogs/rfennell/post/2017/04/29/4011-Permission-error-with-on-premises-TFS-when-accessing-the-API-with-a-PAT).
