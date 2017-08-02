@@ -25,6 +25,6 @@ Do this once to setup the environment
 Everytime you edit a file
 - **gulp build $(Build.SourcesDirectory)\$(ExtensionRoot)\gulpfile.js** (the transpile as defined in the gulpfile.js, in the working folder $(Build.SourcesDirectory)\$(ExtensionRoot) and passing the gulp file location as $(Build.SourcesDirectory)\$(ExtensionRoot)\XPlatGenerateReleaseNotesTask.src\node_modules/gulp/bin/gulp.js
 - **gulp copy $(Build.SourcesDirectory)\$(ExtensionRoot)\gulpfile.js**  (same working folder and gulp file location as the previous step, the copy moves the right files from the src to the output the folder which is zipped up to create the extension)
-- Run tfx
+- Run tfx to create the .vsix. This might be in the gulpfile, depends on the extension if not just check any of the scripts in the root to get the syntax
 
 
