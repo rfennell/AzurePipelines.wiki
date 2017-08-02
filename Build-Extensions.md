@@ -1,4 +1,4 @@
-###Build the Extensions
+### Build the Extensions
 The extensions are built using the [tfx client](https://www.npmjs.com/package/tfx-cli).
 
 There are two scripts to do this that can be found in the **extensions **folder
