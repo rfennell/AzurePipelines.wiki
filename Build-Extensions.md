@@ -9,7 +9,9 @@ There are two scripts to do this that can be found in the **extensions **folder
 
 ## Gulp Based (for cross platform extensions)
 
-**gulpfile.js** - uses gulp (gulp must be [setup as per building the task](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)) this can be used for PowerShell based tasks it works fine, but is **essential** for any extensions that target cross platform as it handles the transpile of the TypeScript into JavaScript. 
+**gulpfile.js** - uses gulp (gulp must be [setup as per building the task](https://github.com/rfennell/vNextBuild/wiki/Build-Tasks)) this can be used for PowerShell based tasks it works fine.
+
+However, if using any extensions that target cross platform the gulpfile in the extension folder must be used so it handles the transpile of the TypeScript into JavaScript. 
 
 It can a bit awkward to setup and I am looking to simply it, but for now these are the NPM and Gulp steps used to setup the environment and build the extension prior to using tfx to create the actual extension.
 
