@@ -17,7 +17,7 @@ It can a bit awkward to setup and I am looking to simply it, but for now these a
 
 Do this once to setup the environment
 
-- **npm install ** (in the root folder for an extension source, loads packages for the actual extension e.g. $(Build.SourcesDirectory)\$(ExtensionRoot)\XPlatGenerateReleaseNotesTask.src
+- **npm install** (in the root folder for an extension source, loads packages for the actual extension e.g. $(Build.SourcesDirectory)\$(ExtensionRoot)\XPlatGenerateReleaseNotesTask.src
 - **npm install gulp del shelljs events**  (in root folder for the extensions, loads packages needed to make gulp work e.g. $(Build.SourcesDirectory)\$(ExtensionRoot)
 - **npm install typings -g** (in root folder for the extensions, loads the typescript typings e.g. $(Build.SourcesDirectory)\$(ExtensionRoot)
 - **typings install** (Now need to generate the typings in the tasks source folder e.g. $(Build.SourcesDirectory)\$(ExtensionRoot)\XPlatGenerateReleaseNotesTask.src
