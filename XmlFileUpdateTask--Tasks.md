@@ -1,6 +1,6 @@
 ## Update XML file 
 
-This task edits the value if an attribute in a XML file based on a XPath filter
+This task edits the value if an attribute in a XML file based on a XPath filter. This task is written in Typescript (Node.JS) so is cross platform supporting both Windows, Linux and Mac build/release agents
 
 The prime use for this is to set environment specific value in web.config or app.config files
 
