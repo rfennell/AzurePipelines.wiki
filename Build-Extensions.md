@@ -72,3 +72,6 @@ To achieve this the **package.json** contains the following script definitions
 The **package.ps1** script in the root folder builds the VSIX using PowerShell. **REMEMBER** if your extension has Typescript based tasks you need to follow the process outline above first for each task in turn. 
 
 If using this PowerShell script for anything other than proving the VSIX is created you will need to update the extension and task manifest files to provide suitable version numbers prior to packaging.
+
+## Outlining the CI/CD Process
+TO BE ADDED
