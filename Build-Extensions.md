@@ -116,4 +116,8 @@ The **package.ps1** script in the root folder builds the VSIX using PowerShell. 
 If using this PowerShell script for anything other than proving the VSIX is created you will need to update the extension and task manifest files manually, or with your own script, to provide suitable version numbers prior to packaging.
 
 ## Outlining the CI/CD Process
-TO BE ADDED
+I have outlined my historic build process on [my blog](https://blogs.blackmarble.co.uk/rfennell/2016/05/06/putting-a-release-process-around-my-vsts-extension-development/) 
+
+With the move to a CI/CD process that involves more automated unit and functional testing this Wiki will only cover the revised model.
+
+### Continuous Integration (CI) 
