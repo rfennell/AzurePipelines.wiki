@@ -17,3 +17,4 @@ And on the advanced panel
 - SettingsFile - Path to single settings files to use (as opposed to settings.stylecop files in project folders)
 - LoggingFolder - Path to location for log files (default to build artifact)
 - SummaryFileName - Name for the markdown summary file
+- DetailedSummary - If true all the violations are listed in the build summary. If false (the default) only a count of violation by project is shown.
