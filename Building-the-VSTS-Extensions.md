@@ -162,6 +162,8 @@ Next I run my test functional tests in their own environment(s). In this example
 
 **IMPORTANT** When triggering builds it is very easy to get yourself into a deadlock position if you have a single build agent in the requested agent pool. The CD release process is managed by a build agent so this can't be used at the same time to control sub-builds, if you set the CD process to wait for the sub-builds to complete before the process moves on (which you would normally want to do for a validation build). If you have multiple agents in a pool this is not an issue and VSTS will try to do as much in parallel as it can. As I have only single agents in each agent pool my release run serially and I have to specify different agent pools to that running the CD process to run the trigger validation builds in.
 
+[See my blog for a way to create 'cheap' private agents running on Azure for under $10 a month to address deadlock issues](https://blogs.blackmarble.co.uk/rfennell/2017/11/23/creating-a-vsts-build-agent-on-an-azure-devlabs-windows-server-vm-with-no-gui/) 
+
 Running functional tests 
 [[images/releasephase2.png|alt=Release Step 2 - Running functional tests in an enviroment]] 
 
