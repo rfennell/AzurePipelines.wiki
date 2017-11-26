@@ -2,6 +2,8 @@
 
 This task is available as [an extension in the VSTS marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-GenerateReleaseNotes-Task)
 
+Note that this is a PowerShell based task so will only run on Windows based agent. If you need a cross platform version please look at [my alternative Node.JS based version](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) 
+
 This task generates a release notes file as part of a VSTS/TFS Build and/or Release pipeline. Most of the samples in this WIKI generate Markdown but it also possible to generate other formats such as HTML with appropriate templates.
 
 The output for a build based report using Markdown might be something like the following:
