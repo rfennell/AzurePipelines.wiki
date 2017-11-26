@@ -1,3 +1,10 @@
+# Summary
+* Written in Typescript (Node.JS)
+* Can be used on any type of release agents (Windows, Mac or linux(
+* Can be used only in VSTS releases
+* Uses same logic as VSTS Release UI to work out the work items and commits/changesets associated with the release
+
+# Usage
 As with my original [PowerShell based Release Notes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks), this task generates a release notes file based on a template passed into the tool.  For this version of the task the data source for the generated Release Notes is the VSTS REST API's comparison calls that are also used by the VSTS UI to show the associated Work items and commit/changesets between two releases. Hence this task should generate the same list of items as the VSTS UI. 
 
 **Note:** That this comparison is only done against the primary build artifact linked to the Release  
@@ -72,6 +79,4 @@ The task takes three parameters
 
 Using the settings for the output file shown above, the release notes will be created in the specified folder, and will probably need be copied by a task such as 'Publish Artifacts' to your final required location.
 
-## Troubleshooting
 
-If you are using this extension with on-premise TFS, you must turn BASIC authentication off in the TFS website.  More information can be found [here](https://blogs.blackmarble.co.uk/blogs/rfennell/post/2017/04/29/4011-Permission-error-with-on-premises-TFS-when-accessing-the-API-with-a-PAT).
