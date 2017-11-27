@@ -88,6 +88,14 @@ The more common way of working is to use a VSTS CI/CD pipeline to build and pack
 
 ## Local Builds and Packaging Process
 
+### If the extension has PowerShell based tasks
+If packaging any extensions that contains PowerShell based tasks no special pre-processing is required. However, if there may be test that you wish to run. This is done as follows
+
+1. CD into the tasks **test** folder
+1. To run the tests
+    - All tests run **invoke-pester**
+    - To run a single test file run **invoke-pester thefile.tests.ps1**
+
 ### If the extension has Node.JS based tasks
 If packaging any extensions that contains cross platform tasks then an NPM build process must be used first to handle the transpile of the TypeScript into Node.JS. The process is as follows
 
@@ -111,7 +119,7 @@ To achieve all of this the **package.json** contains the following script defini
     }
 
 ### All types of extensions
-The **package.ps1** script in the root folder builds the VSIX using PowerShell. **REMEMBER** if your extension has Typescript based tasks you need to follow the process outline above first for each task in turn to convert Typescript to Node.JS.
+The **package.ps1** script in the extension folder builds the VSIX using PowerShell. **REMEMBER** if your extension has Typescript based tasks you need to follow the process outline above first for each task in turn to convert Typescript to Node.JS.
 
 If using this PowerShell script for anything other than proving the VSIX is created you will need to update the extension and task manifest files manually, or with your own script, to provide suitable version numbers prior to packaging.
 
