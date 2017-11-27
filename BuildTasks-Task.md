@@ -1,6 +1,3 @@
-### Releases
-- 1.0.x - Initial release
-
 A set of tasks to manage builds, it is assumed these tasks will usually be called from a release pipeline.
 
 ## Included Tasks

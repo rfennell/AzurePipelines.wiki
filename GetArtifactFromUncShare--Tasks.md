@@ -1,10 +1,14 @@
-**IMPORTANT: THIS TASK CAN ONLY COPY BUILD ARTIFACTS FROM UNC FILESHARE BASED BUILD DROP LOCATIONS.**
+# IMPORTANT
 
-You will get an error in the form **Cannot access source path [#/475339/atrifact]** if you try to use it with a server build drop
+**THIS TASK CAN ONLY COPY BUILD ARTIFACTS FROM UNC FILESHARE BASED BUILD DROP LOCATIONS.**
 
+You will get an error in the form 
+
+> Cannot access source path [#/475339/atrifact]** if you try to use it with a server build drop
 
 ***
 
+# Usage
 
 With the advent of TFS 2015.2 RC (and the associated VSTS release) we have seen the short term removal of the ‘External TFS Build’ option for the Release Management artifacts source. This causes me a bit of a problem as I wanted to try out the new on premises vNext based Release Management features on 2015.2, but don’t want to place the RC on my production server (though there is go live support). Also the ability to get artifacts from an on premises TFS instance when using VSTS open up a number of scenarios, something I know some of my clients had been investigating.
 

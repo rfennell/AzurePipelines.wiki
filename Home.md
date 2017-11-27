@@ -1,5 +1,5 @@
 ## Contents
-- [Building the extensions in this repo](https://github.com/rfennell/vNextBuild/wiki/Build-Extensions)
+- [Building the extensions in this repo](https://github.com/rfennell/vNextBuild/wiki/Building-the-VSTS-Extensions)
 
 ### Extensions
 - [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task)

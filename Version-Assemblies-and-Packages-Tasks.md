@@ -1,4 +1,4 @@
-### Version Assemblies and Packages Tasks ###
+# Tasks in the Extension
 A set of tasks based on the versioning sample script to version stamping assemblies shown in the [VSTS documentation](https://msdn.microsoft.com/Library/vs/alm/Build/scripts/index
 ). These allow versioning of 
 
@@ -11,6 +11,8 @@ A set of tasks based on the versioning sample script to version stamping assembl
 * VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In 
 * [VersionWix](Wix-Versioning) - sets the version in a Wix Project 
 
+# Usage
+## Common Parameters
 All these tasks take at least two parameters, which are both defaulted
 
 * Path to files to version: Defaults to $(Build.SourcesDirectory)
@@ -18,6 +20,7 @@ All these tasks take at least two parameters, which are both defaulted
 * [Advanced] Version Regex: The filter used to extract the version number from the build. Default to '\d+\.\d+\.\d+\.\d+'
 * [Output] OutputVersion: Outputs the actual version number extracted from build number. 
 
+## Task Specific Parameters
 The Assembly & DotNet Core versioner also takes the following Advanced option
 
 * [Advanced] Field: The name of the version field to update, if blank updates all. Default is empty

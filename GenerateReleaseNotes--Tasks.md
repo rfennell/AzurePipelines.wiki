@@ -1,3 +1,12 @@
+Note that this is a PowerShell based task so will only run on Windows based agent. If you need a cross platform version please look at [my alternative Node.JS based version](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) 
+
+# Summary
+* Written in PowerShell
+* Requires a Windows based build/release agents
+* Can be used in VSTS builds and releases
+* Uses custom logic to work out the work items and commits/changesets associated with the build/release
+
+# Usage
 [See this original blog post](http://blogs.blackmarble.co.uk/blogs/rfennell/post/2016/03/01/A-vNext-build-task-and-PowerShell-script-to-generate-release-notes-as-part-of-TFS-vNext-build) of more details on this task and its associated PowerShell script it was developed from.
 
 This task is available as [an extension in the VSTS marketplace](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-GenerateReleaseNotes-Task)
@@ -151,8 +160,8 @@ In this form the task takes three parameters
 * (Advanced) Generate release notes for only primary release artifact, default is False (release mode only)
 * (Advanced) Generate release notes for only the release that contains the task, do not scan past releases, default is True (release mode only)
 * (Advanced) Name of the release stage to look for the last successful release in, default to empty value so uses the current stage of the release that the task is running in (release mode, when scanning past build only)
+* (Advanced) Maximum number of work items to show in report (default 50)
+* (Advanced) Maximum number of changesets/commits to show in report (default 50)
 * (Outputs) Optional: Name of the variable that markdown contents will be copied into for use in other tasks
-
-
 
 When run you should expect to see a build logs as below and a releases notes file in your drops location.
