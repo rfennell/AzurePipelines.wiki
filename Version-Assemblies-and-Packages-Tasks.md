@@ -3,12 +3,13 @@ A set of tasks based on the versioning sample script to version stamping assembl
 ). These allow versioning of 
 
 * VersionAssemblies - sets the version in the assemblyinfo.cs or .vb (used pre build)
-* VersionDotNetCoreAssemblies - sets the version in the *.csproj (used pre build)
+* VersionDotNetCoreAssemblies - sets the version in the *.csproj (used pre build, Cross platform) 
 * VersionAPPX - sets the version in the Package.appxmanifest (used pre build)
 * VersionVSIX - sets the version in the source.extension.vsixmanifest (used pre build)
 * VersionDacpac - sets the version in a SQL DACPAC (used post build)
 * VersionNuspec - sets the version in a Nuget Nuspec file (used pre packing)
 * VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In 
+* VersionAndroidManifest - sets the versionnumber and versioncode (used pre build, Cross platform since 1.29.x)
 * [VersionWix](Wix-Versioning) - sets the version in a Wix Project 
 
 # Usage
