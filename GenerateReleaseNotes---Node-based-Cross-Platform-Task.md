@@ -1,7 +1,7 @@
 # Summary
 * Written in Typescript (Node.JS)
-* Can be used on any type of release agents (Windows, Mac or linux(
-* Can be used only in VSTS releases
+* Can be used on any type of release agents (Windows, Mac or linux)
+* Can be used in VSTS or TFS 2018 releases (TFS 2018 required as older version are missing the required API)
 * Uses same logic as VSTS Release UI to work out the work items and commits/changesets associated with the release
 
 # Usage
