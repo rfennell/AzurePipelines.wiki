@@ -162,6 +162,10 @@ In this form the task takes three parameters
 * (Advanced) Name of the release stage to look for the last successful release in, default to empty value so uses the current stage of the release that the task is running in (release mode, when scanning past build only)
 * (Advanced) Maximum number of work items to show in report (default 50)
 * (Advanced) Maximum number of changesets/commits to show in report (default 50)
+* (Advanced) A boolean flag whether to over-write output file or append to it
+* (Advanced) A boolean flag whether to added parent work items of those associated with a build
+* (Advanced) A comma-separated list of Work Item types that should be included in the output.
+* (Advanced) A comma-separated list of Work Item states that should be included in the output.
 * (Outputs) Optional: Name of the variable that markdown contents will be copied into for use in other tasks
 
 When run you should expect to see a build logs as below and a releases notes file in your drops location.
