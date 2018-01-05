@@ -11,6 +11,8 @@ A set of tasks based on the versioning sample script to version stamping assembl
 * VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In 
 * VersionAndroidManifest - sets the versionnumber and versioncode (used pre build, Cross platform since 1.29.x)
 * [VersionWix](Wix-Versioning) - sets the version in a Wix Project 
+* VersionJSONFile - Sets the version in a named field in a JSON file (tested in NPM package.json file)
+* VersionAngularFile - Sets the version in a named field in an environment.ts Angular file
 
 # Usage
 ## Common Parameters
@@ -41,3 +43,7 @@ The VSIX versioner also tasks the following parameters
 * If the discovered version should be trimmed to 2 digit field
 
 The [Wix Versioning has it down documentation](Wix-Versioning) as it relies on a specfic project structure
+
+The JSON, Angular and DOTNetCore Versions allow a pattern to be entered to select parts of the build. The parameters vary by task but the styles are all the same e.g.
+
+* versionForJSONFileFormat in the format {1}.{2}.{3} will build a version number using the first three fields of the build number to be applied to the target file
