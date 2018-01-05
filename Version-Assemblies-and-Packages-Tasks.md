@@ -1,49 +1,41 @@
-# Tasks in the Extension
-A set of tasks based on the versioning sample script to version stamping assemblies shown in the [VSTS documentation](https://msdn.microsoft.com/Library/vs/alm/Build/scripts/index
-). These allow versioning of 
+A set of tasks originally based on the versioning sample script to version tamping assemblies shown in the [VSTS documentation](https://msdn.microsoft.com/Library/vs/alm/Build/scripts/index
+). These allow versioning of
 
 * VersionAssemblies - sets the version in the assemblyinfo.cs or .vb (used pre build)
-* VersionDotNetCoreAssemblies - sets the version in the *.csproj (used pre build, Cross platform) 
+* VersionDotNetCoreAssemblies - sets the version in the .csproj (used pre build)
 * VersionAPPX - sets the version in the Package.appxmanifest (used pre build)
 * VersionVSIX - sets the version in the source.extension.vsixmanifest (used pre build)
 * VersionDacpac - sets the version in a SQL DACPAC (used post build)
 * VersionNuspec - sets the version in a Nuget Nuspec file (used pre packing)
-* VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In 
-* VersionAndroidManifest - sets the versionnumber and versioncode (used pre build, Cross platform since 1.29.x)
-* [VersionWix](Wix-Versioning) - sets the version in a Wix Project 
+* VersionSharePoint - sets the version in a SharePoint 2013/2016/O365 Add-In
+* VersionWix - sets the version in a Wix Project
+* VersionAndroidManifest - Sets the versionName and versionCode values in an Android project
 * VersionJSONFile - Sets the version in a named field in a JSON file (tested in NPM package.json file)
-* VersionAngularFile - Sets the version in a named field in an environment.ts Angular file
+* VersionAngularFile - Sets the version in a named field in an enviroment.ts Angular file
 
-# Usage
-## Common Parameters
 All these tasks take at least two parameters, which are both defaulted
 
 * Path to files to version: Defaults to $(Build.SourcesDirectory)
 * Version number: Defaults to $(Build.BuildNumber)
 * [Advanced] Version Regex: The filter used to extract the version number from the build. Default to '\d+\.\d+\.\d+\.\d+'
-* [Output] OutputVersion: Outputs the actual version number extracted from build number. 
+* [Output] OutputVersion: Outputs the actual version number extracted from build number.
 
-## Task Specific Parameters
-The Assembly & DotNet Core versioner also takes the following Advanced option
+The Assembly & .NET Core versioner also takes the following Advanced option
 
 * [Advanced] Field: The name of the version field to update, if blank updates all. Default is empty
 
 The DACPAC versioner also takes the following Advanced option
 
-* ToolPath: The path to the folder containing the files Microsoft.SqlServer.Dac.dll and Microsoft.SqlServer.Dac.Extensions.dll. This should be used if these files are not in any of the default locations
-     * C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\120
-     * C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\120 
-     * C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\130
-     * C:\Program Files (x86)\Microsoft Visual Studio\2017\\[Sku Name]\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\130
- 
+* ToolPath: The path to the folder containing the files Microsoft.SqlServer.Dac.dll and Microsoft.SqlServer.Dac.Extensions.dll. This should be used if these files are not in the default location either C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\120 or C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\IDE\Extensions\Microsoft\SQLDB\DAC\120"
 
-The VSIX versioner also tasks the following parameters
+The VSIX versioner also takes the following parameters
 
 * If the versionumber parameter is treated as a version number or a build number (from which the version needs to be extracted)
 * If the discovered version should be trimmed to 2 digit field
 
-The [Wix Versioning has it down documentation](Wix-Versioning) as it relies on a specfic project structure
+The Android manifest versioner takes the following extra parameters:
 
-The JSON, Angular and DOTNetCore Versions allow a pattern to be entered to select parts of the build. The parameters vary by task but the styles are all the same e.g.
+* Version Name Pattern - This is the pattern you'd like the publicly visible version name to take in. This should be in the format {1}.{2} or similar but will also work with 1.2.3 etc.
+* Version Code Pattern - This is the elements that you'd like to use to store the internal version number that Google uses for detecting if a version of the app is newer than an existing version, both in the play store and on the device. This will concatenate any specifies parts together into a single integer. It Accepts single values like {3} or multiple like {1}{2}{3}, delmiting with `{x}` is optional and should work with 123.
 
-* versionForJSONFileFormat in the format {1}.{2}.{3} will build a version number using the first three fields of the build number to be applied to the target file
+The JSON and Angular versioners use the same form of format parameter as the android versioner for the version number to write to the file
