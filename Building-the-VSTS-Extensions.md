@@ -101,8 +101,8 @@ If packaging any extensions that contains cross platform tasks then an NPM build
 
 1.  CD into the the extension folder you wish to build (this contains the **package.json** file) 
 1.  Get all the NPM packages **npm install** as defined in the **package.json**
-1.  Run TSLink and transpile the TypeScript to Node.JS. There is a single command **npm run build** to do this, but they can be rerun individually **npm run lint** and **npm run transpile**
-1.  Run an unit tests you have **npm run test-no-logging** (Note the **npm run test** script is used by the CI/CD process to dump the test results for uploading to VSTS logging. I tend to find when working locally that just dumping the test results to the console is enough. 
+1.  Run TSLint and transpile the TypeScript to Node.JS. There is a single command **npm run build** to do this, but they can be rerun individually **npm run lint** and **npm run transpile**
+1.  Run any unit tests you have **npm run test-no-logging** (Note the **npm run test** script is used by the CI/CD process to dump the test results for uploading to VSTS logging. I tend to find when working locally that just dumping the test results to the console is enough. 
 1.  Package the the resultant .JS files **npm run package**. This script does two jobs, it remove any NPM modules that are set as -savedev i.e. only used in development and not production and also copies the required files to the correct locations to be packaged into a VSIX file. **NOTE** after this command is run you need to rerun **npm install** to reinstall the development NPM packages prior to be able to run tests etc. locally 
 
 To achieve all of this the **package.json** contains the following script definitions
