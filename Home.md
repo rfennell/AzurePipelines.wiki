@@ -1,5 +1,4 @@
 ## Building the extensions in this repo
-- [Building the extensions in this repo](https://github.com/rfennell/vNextBuild/wiki/Building-the-VSTS-Extensions)
 - [Overview of Repo Structure](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Repo-Structure)
 - [Overview of Testing Strategy](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Testing-Strategy)
 - [Overview of Building and Packaging the Extensions](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Building-and-Packaging-the-Extensions)
