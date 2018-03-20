@@ -55,6 +55,48 @@ Triggering a sub validation build
 The final step is as before, publishing to the VSTS marketplace as a public extension, letting the world know and updating the extension build's version variable to make sure any future releases have a higher version number.
 [[images/releasephase4.png|alt=Release Step 4]] 
 
+## Using VSTS Gate to pause the CD process
+
+Historically the CI/CD process had a problem that the deployment of a VSTS extension, from the moment it is uploaded to when it’s tasks are available to a build agent, is not instantiation. The process can potentially take a few minutes to roll out. The problem this delay causes is a perfect candidate for using [VSTS Release Gates](https://docs.microsoft.com/en-us/vsts/build-release/concepts/definitions/release/approvals/gates); using the gate to make sure the expected version of a task is available to an agent before running the next stage of the CD pipeline e.g waiting after deploying a private build of an extension before trying to run functional tests.
+
+To use gates create a new [Azure Function](https://docs.microsoft.com/en-us/azure/azure-functions/). I did this using the Azure Portal, picking the consumption billing model, C# and securing the function with a function key, basically the default options.
+
+### Creating the Azure Function
+Added the C# function code ([stored in this GitHub](https://github.com/rfennell/vNextBuild/blob/master/AzureFunctions/VSTSExtensionGate/run.csx)), to the newly created Azure Function. This function code takes
+- The name of the VSTS instance
+- A personal access token (PAT) to access the VSTS instance
+- The GUID of the task to check for
+- And the version to check for
+It then returns a JSON block with true or false based on whether the required task version can be found. If any of the parameters are invalid an API error is returned
+
+By passing in this set of arguments the idea is that a single Azure Function could be used to check for the deployment of all my tasks. 
+
+### To use the Azure Function
+Using the Azure function is simple
+
+1. Added an Azure Function gate to a VSTS release
+1. Set the URL parameter for the Azure Function. This value can be found from the Azure Portal. Note that you don’t need the Function Code query parameter in the URL as this is provided with the next gate parameter. I chose to use a variable group variable for this parameter so it was easy to reuse between many CD pipelines
+1. Set the Function Key parameter for the Azure Function, again you get this from the Azure Portal. This time I used a secure variable group variable
+1. Set the Method parameter to POST
+1. Set the Header content type as JSON
+`{`
+      `"Content-Type": "application/json"`
+`}`
+1. Set the Body to contain the details of the VSTS instance and Task to check. This time I used a mixture of variable group variables, release specific variables (the GUID) and environment build/release variables. The key here is I got the version from the primary release artifact $(BUILD.BUILDNUMBER) so the correct version of the tasks is tested for automatically
+```
+`{`
+     `"instance": "$(instance)",`
+     `"pat": "$(pat)",`
+     `"taskguid": "$(taskGuid)",`
+     `"version": "$(BUILD.BUILDNUMBER)"`
+`}`
+```
+Finally set  the Advanced/Completion Event to ApiResponse with the success criteria of
+```
+eq(root['Deployed'], 'true')`
+```
+Once this was done the gate can use the Azure function as a VSTS gate as required
+
 ## Summary
 
 This build process is constantly under review, so this WIKI may lag what you find in the code, but it should give a good broad overview of the local and CI/CD processes
