@@ -1,6 +1,6 @@
 ## Contents
 - [Building the extensions in this repo](https://github.com/rfennell/vNextBuild/wiki/Building-the-VSTS-Extensions)
-- [Overview of Repo Structure](Overview of Repo Structure)
+- [Overview of Repo Structure](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Repo-Structure)
 
 ### Extensions
 - [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task)
