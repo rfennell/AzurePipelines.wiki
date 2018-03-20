@@ -93,7 +93,7 @@ Using the Azure function is simple
 ```
 Finally set  the Advanced/Completion Event to ApiResponse with the success criteria of
 ```
-eq(root['Deployed'], 'true')`
+eq(root['Deployed'], 'True')`
 ```
 Once this was done the gate can use the Azure function as a VSTS gate as required
 
