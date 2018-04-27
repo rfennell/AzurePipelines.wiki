@@ -3,6 +3,7 @@
 * Can be used on any type of release agents (Windows, Mac or linux)
 * Can be used in VSTS or TFS 2018 releases (TFS 2018 required as older versions are missing the required API)
 * Uses same logic as VSTS Release UI to work out the work items and commits/changesets associated with the release
+* **IMPORTANT** - Both V1 and V2 of this task are shipped in the same extension, this is because V2 is a complete rewrite by [@gregpakes](https://github.com/gregpakes) with minor but breaking changes in the template format and that oAuth needs enabling on the build agent running the tasks   
 
 # Usage
 As with my original [PowerShell based Release Notes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks), this task generates a release notes file based on a template passed into the tool.  For this version of the task the data source for the generated Release Notes is the VSTS REST API's comparison calls that are also used by the VSTS UI to show the associated Work items and commit/changesets between two releases. Hence this task should generate the same list of items as the VSTS UI. 
@@ -33,7 +34,7 @@ The use of a template allows the user to define the format, layout and fields sh
 - The ${properties} are the fields to be expanded from properties in the JSON response objects returned from the VSTS REST API 
 - This task differed from [PowerShell based Release Notes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) in that the ${properties} format changes slightly due to the move from PowerShell to Node within the task
 
-The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build.
+The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build. So for the V1 version of the task a template for GIT repo could be 
 
 ```
 # Release notes 
@@ -53,19 +54,36 @@ The only real change from standard markdown is the use of the @@TAG@@ blocks to 
 @@CSLOOP@@  
 ```
 
+Whilst a TFVC repo requires a V1 template of the format
+
+```
+### Associated commits
+@@CSLOOP@@  
+* **ID ${csdetail.changesetId} ** ${csdetail.comment}    
+@@CSLOOP@@  
+```
+The V2 task allows a common format of
+
+```
+### Associated commits
+@@CSLOOP@@  
+* **ID ${csdetail.id} ** ${csdetail.message}    
+@@CSLOOP@@  
+```
+
 What is done behind the scenes is that each line of the template is evaluated as a line of Node.JS in turn, the in memory versions of the objects are used to provide the runtime values. The available objects to get data from at runtime are
 
 * releaseDetails – the release details returned by the REST call Get Release Details of the release that the task was triggered for.
 * compareReleaseDetails - the release that the REST call is using to comapre against
 * widetail – the details of a given work item inside the loop returned by the REST call Get Work Item (within the @@WILOOP@@@ block)
-* CHangesets/Commit are either
-    * csdetail – the details of a given Git commit inside the loop returned by the REST call to Get Commits(within the @@CSLOOP@@@ block)
-    * changesetdetail – the details of a given TFVC changeset inside the loop returned by the REST call to Get Changesets(within the @@CSLOOP@@@ block)
+* csdetail – the details of a given Git commit or TFVC changeset inside the loop returned by the REST call to Get Commits(within the @@CSLOOP@@@ block)
 
 There are [sample templates](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) that just produce basic releases notes for both Git and TFVC based releases  
 
 ## Usage
 Once the extension is added to your TFS or VSTS server, the task should be available in the utilities section of 'add tasks'
+
+**IMPORTANT** - The V2 Tasks requires that oAuth access is enabled on agent running the task
 
 The task takes three parameters
 
