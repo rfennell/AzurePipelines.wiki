@@ -41,4 +41,8 @@ To address this problem
 
 1. In a browser select the Build tab
 2. Select 'All build definitions', right click and select security
-3. Pick the user 'Project Collection Build Service (<a name>)' and make sure they have the 'Edit build definitions right set'
+3. Pick the user 
+  - 'Project Collection Build Service (_a name_)' [(if your builds are scoped to the project collection)](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/options?view=vsts&tabs=yaml#build-job-authorization-scope)   
+  - '(_projectname_) Build Service (_a name_)' [(if your builds are scoped to the project )](https://docs.microsoft.com/en-us/azure/devops/pipelines/build/options?view=vsts&tabs=yaml#build-job-authorization-scope) 
+
+and make sure they have the 'Edit build definitions right set'
