@@ -11,7 +11,7 @@
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task)
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task)
 - [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task)
-- [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) [YAML](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
+- [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
 - [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks)
 - [Settings transformation tasks](https://github.com/rfennell/vNextBuild/wiki/Settings-transformation-Tasks)
 
