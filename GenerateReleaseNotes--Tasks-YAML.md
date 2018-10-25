@@ -16,6 +16,8 @@ Generates a release notes file in a format of your choice
 #### Name: templateLocation
 - **Description:** Select the template file source, file in source control or in line.
 - **Type:** pickList
+    - File
+    - InLine
 - **Required:** True
 - **Default:** File
 #### Name: templatefile
