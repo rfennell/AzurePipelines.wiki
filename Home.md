@@ -5,13 +5,13 @@
 - [Outlining my VSTS CI/CD Process](https://github.com/rfennell/vNextBuild/wiki/Outlining-my-VSTS-CI/CD-Process)
 
 ### Extensions
-- [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task)
-- [GenerateReleaseNotes task (Original PowerShell Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks)
-- [GenerateReleaseNotes task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task)
-- [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task)
-- [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task)
-- [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task)
+- [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task=YAML)
+- [GenerateReleaseNotes task (Original PowerShell Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML)
+- [GenerateReleaseNotes task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task-YAML)
+- [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML)
+- [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML)
+- [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
-- [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks)
+- [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks-YAML)
 - [Settings transformation tasks](https://github.com/rfennell/vNextBuild/wiki/Settings-transformation-Tasks)
 
