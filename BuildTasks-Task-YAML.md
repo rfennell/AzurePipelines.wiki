@@ -6,6 +6,9 @@ Set Retension on a Build
 #### Name: mode
 - **Description:** Select the builds to update.
 - **Type:** pickList
+    - AllArtifacts
+    - NamedArtifacts
+    - Prime
 - **Required:** True
 - **Default:** Prime
 #### Name: artifacts
@@ -29,6 +32,9 @@ Set variable on a build defintion
 #### Name: buildmode
 - **Description:** Select the builds to update (Used in Releases only).
 - **Type:** pickList
+    - AllArtifacts
+    - NamedArtifacts
+    - Prime
 - **Required:** True
 - **Default:** Prime
 #### Name: artifacts
@@ -44,6 +50,8 @@ Set variable on a build defintion
 #### Name: mode
 - **Description:** Select the mode to operate in.
 - **Type:** pickList
+    - Manual
+    - Autoincrement
 - **Required:** True
 - **Default:** Manual
 #### Name: value
