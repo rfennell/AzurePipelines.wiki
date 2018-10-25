@@ -2,65 +2,88 @@
 The BuildUpdating package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
 ## BuildRetensionTask 
 Set Retension on a Build
-### Variables 
-#### Name: mode
-- **Description:** Select the builds to update.
-- **Type:** pickList
-    - AllArtifacts
-    - NamedArtifacts
-    - Prime
-- **Required:** True
-- **Default:** Prime
-#### Name: artifacts
-- **Description:** A comma separated list of artifacts
-- **Type:** string
-- **Required:** False
-- **Default:** 
-#### Name: usedefaultcreds
-- **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
-- **Type:** boolean
-- **Required:** False
-- **Default:** False
-#### Name: keepForever
-- **Description:** If true will set the build retension on the build
-- **Type:** boolean
-- **Required:** False
-- **Default:** True
+### YAML snippet 
+```
+# Set Retension on a Build
+# Description - Set Retension on a Build
+- task: BuildRetensionTask
+  inputs: 
+     # Required arguments
+     mode: Prime
+```
+### Arguments 
+- **Argument:** mode
+    - **Description:** Select the builds to update.
+    - **Type:** pickList
+        - AllArtifacts
+        - NamedArtifacts
+        - Prime
+    - **Required:** True
+    - **Default (if defined):** Prime
+- **Argument:** artifacts
+    - **Description:** A comma separated list of artifacts
+    - **Type:** string
+    - **Required:** False
+    - **Default (if defined):** 
+- **Argument:** keepForever
+    - **Description:** If true will set the build retension on the build
+    - **Type:** boolean
+    - **Required:** False
+    - **Default (if defined):** True
+#### Advanced
+- **Argument:** usedefaultcreds
+    - **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
+    - **Type:** boolean
+    - **Required:** False
+    - **Default (if defined):** False
 ## BuildVariableTask 
 Set variable on a build defintion
-### Variables 
-#### Name: buildmode
-- **Description:** Select the builds to update (Used in Releases only).
-- **Type:** pickList
-    - AllArtifacts
-    - NamedArtifacts
-    - Prime
-- **Required:** True
-- **Default:** Prime
-#### Name: artifacts
-- **Description:** A comma separated list of artifacts
-- **Type:** string
-- **Required:** False
-- **Default:** 
-#### Name: variable
-- **Description:** The name of the build variable to update
-- **Type:** string
-- **Required:** True
-- **Default:** 
-#### Name: mode
-- **Description:** Select the mode to operate in.
-- **Type:** pickList
-    - Manual
-    - Autoincrement
-- **Required:** True
-- **Default:** Manual
-#### Name: value
-- **Description:** The value of the build variable to update 
-- **Type:** string
-- **Required:** True
-- **Default:** 
-#### Name: usedefaultcreds
-- **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
-- **Type:** boolean
-- **Required:** False
-- **Default:** False
+### YAML snippet 
+```
+# Set variable on a build defintion
+# Description - Set variable on a build defintion
+- task: BuildVariableTask
+  inputs: 
+     # Required arguments
+     buildmode: Prime
+     variable: 
+     mode: Manual
+     value: 
+```
+### Arguments 
+- **Argument:** buildmode
+    - **Description:** Select the builds to update (Used in Releases only).
+    - **Type:** pickList
+        - AllArtifacts
+        - NamedArtifacts
+        - Prime
+    - **Required:** True
+    - **Default (if defined):** Prime
+- **Argument:** artifacts
+    - **Description:** A comma separated list of artifacts
+    - **Type:** string
+    - **Required:** False
+    - **Default (if defined):** 
+- **Argument:** variable
+    - **Description:** The name of the build variable to update
+    - **Type:** string
+    - **Required:** True
+    - **Default (if defined):** 
+- **Argument:** mode
+    - **Description:** Select the mode to operate in.
+    - **Type:** pickList
+        - Manual
+        - Autoincrement
+    - **Required:** True
+    - **Default (if defined):** Manual
+- **Argument:** value
+    - **Description:** The value of the build variable to update 
+    - **Type:** string
+    - **Required:** True
+    - **Default (if defined):** 
+#### Advanced
+- **Argument:** usedefaultcreds
+    - **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
+    - **Type:** boolean
+    - **Required:** False
+    - **Default (if defined):** False
