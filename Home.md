@@ -12,5 +12,7 @@
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
 - [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks-YAML)
+- [WIKI Updater tasks](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks-YAML)
+
 - **DEPRECATED** [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML) 
 
