@@ -13,6 +13,12 @@ As of 1.7.x you also get the option to choose to set or unset the retension to a
 There is also an advanced option
 * (Advanced) Use use build agents default credentials as opposed to agent token - usually only every needed for TFS usage
 
+### Get Build Variable Task
+This task gets the value of a specified variable from a build definition, then publishes the value to a local variable from the current build/release.
+ * The build definition id must be supplied.
+ * The name of the variable to get
+ * The local variable which is updated. Note that this is only updated to the scope of the current build or release. Not the definition
+
 ### Update Build Variable Task
 This task allows a variable to be set in a build definition.
 
