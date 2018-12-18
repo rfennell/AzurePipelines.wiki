@@ -2,7 +2,7 @@
 - [Overview of Repo Structure](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Repo-Structure)
 - [Overview of Testing Strategy](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Testing-Strategy)
 - [Overview of Building and Packaging the Extensions](https://github.com/rfennell/vNextBuild/wiki/Overview-of-Building-and-Packaging-the-Extensions)
-- [Outlining my VSTS CI/CD Process](https://github.com/rfennell/vNextBuild/wiki/Outlining-my-VSTS-CI/CD-Process)
+- [Outlining my Azure DevOps Pipelines Process](https://github.com/rfennell/vNextBuild/wiki/Outlining-my-VSTS-CI/CD-Process)
 
 ### Extensions
 #### Currently Supported
