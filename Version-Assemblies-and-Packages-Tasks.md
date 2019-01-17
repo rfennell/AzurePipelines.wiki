@@ -22,7 +22,7 @@ All these tasks take at least two parameters, which are both defaulted
 
 The Assembly & .NET Core versioner also takes the following Advanced option
 
-* [Advanced] Field: The name of the version field to update, if blank updates all. Default is empty
+* [Advanced] Field: The name of the version field to update, if blank updates all. Default is empty. if set this field needs to be without < >, i.e. "version", not " < version > "
 
 The DACPAC versioner also takes the following Advanced option
 
