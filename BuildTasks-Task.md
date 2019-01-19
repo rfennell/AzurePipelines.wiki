@@ -78,4 +78,3 @@ Add permission to edit the variable group definition
 
     and make sure they have the 'Administrator' right set
 5. Save the changes
-
