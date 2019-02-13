@@ -3,7 +3,8 @@
 * Can be used on any type of release agents (Windows, Mac or linux)
 * Can be used in VSTS or TFS 2018 releases (TFS 2018 required as older versions are missing the required API)
 * Uses same logic as VSTS Release UI to work out the work items and commits/changesets associated with the release
-* **IMPORTANT** - Both V1 and V2 of this task are shipped in the same extension, this is because V2 is a complete rewrite by [@gregpakes](https://github.com/gregpakes) with minor but breaking changes in the template format and that oAuth needs enabling on the build agent running the tasks   
+* **IMPORTANT** - Both V1 and V2 of this task are shipped in the same extension, this is because V2 is a complete rewrite by [@gregpakes](https://github.com/gregpakes) with minor but breaking changes in the template format and that oAuth needs enabling on the build agent running the tasks .
+* Since this re-write support has been added for tag filtering in the work items listed in a report. A report can have many WILOOPs with different filters. For a WI to appear in suhc a loop all tags must be matched.
 
 # Usage
 As with my original [PowerShell based Release Notes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks), this task generates a release notes file based on a template passed into the tool.  For this version of the task the data source for the generated Release Notes is the VSTS REST API's comparison calls that are also used by the VSTS UI to show the associated Work items and commit/changesets between two releases. Hence this task should generate the same list of items as the VSTS UI. 
@@ -43,10 +44,15 @@ The only real change from standard markdown is the use of the @@TAG@@ blocks to 
 **Release completed** : ${releaseDetails.modifiedOn} 
 **Compared Release Number**  : ${compareReleaseDetails.name} 
 
-### Associated work items  
+### All associated work items  
 @@WILOOP@@  
 * ** ${widetail.fields['System.WorkItemType']} ${widetail.id} ** Assigned by: ${widetail.fields['System.AssignedTo']}  ${widetail.fields['System.Title']}  
-@@WILOOP@@  
+@@WILOOP@@ 
+
+### Associated work items that have both the tags 'Tag 1' and 'Tag2' 
+@@WILOOP:Tag 1:Tag2@@  
+* ** ${widetail.fields['System.WorkItemType']} ${widetail.id} ** Assigned by: ${widetail.fields['System.AssignedTo']}  ${widetail.fields['System.Title']}  
+@@WILOOP:Tag 1:Tag2@@ 
   
 ### Associated commits
 @@CSLOOP@@  
@@ -93,6 +99,7 @@ The task takes three parameters
 * Or - The template text.
 * (Advanced) Empty set text - the text to place in the results file if there is no changeset/commit or WI content
 * (Advanced) Name of the release stage to look for the last successful release in, default to empty value so uses the current stage of the release that the task is running in (release mode, when scanning past build only)
+* (Advanced) Delimiter for the tag separation in the WI Loop, defaults to colon ':'  
 * (Outputs) Optional: Name of the variable that markdown contents will be copied into for use in other tasks
 
 Using the settings for the output file shown above, the release notes will be created in the specified folder, and will probably need be copied by a task such as 'Publish Artifacts' to your final required location.
