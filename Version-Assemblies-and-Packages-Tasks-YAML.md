@@ -1,9 +1,9 @@
-# Versioning 
-The Versioning package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
+# Manifest Versioning Build Tasks 
+The 'Manifest Versioning Build Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
 ## VersionAndroidManifest 
-Applies a version to an Android Manifest via the versionCode property based on the build number.
+Applies a version to an Android Manifest via the versionCode property based on the build number. 
 ### YAML snippet 
-```
+``````
 # Version Android Manifest
 # Description - Applies a version to an Android Manifest via the versionCode property based on the build number.
 - task: VersionAndroidManifest
@@ -18,64 +18,64 @@ Applies a version to an Android Manifest via the versionCode property based on t
      VersionRegex: \d+\.\d+\.\d+
      FilenamePattern: AndroidManifest.xml
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for manifest files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
 - **Argument:** VersionNameFormat
     - **Description:** Format of version number to apply as Version Name. Assumes starting from the beginning of the version number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** {1}.{2}
 - **Argument:** Injectversioncode
     - **Description:** If True use the version code as it directly entered, do not generate it
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** false
 - **Argument:** VersionCodeFormat
     - **Description:** This is the part(s) of the version number to use for the version code. This will concatenate these parts together to a single integer.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** {3}
 - **Argument:** VersionCode
     - **Description:** An externally generated version code in range 1-2100000000 as required by Google Play Store.
-    - **Type:** string
-    - **Required:** False
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** 
-#### Advanced
+"#### Advanced  
 - **Argument:** Injectversion
     - **Description:** If True no regex processing will be done to the build number. The build number must format must match the requirements of the 'Version Name Pattern' and 'Version Code Pattern'
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** false
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+
 - **Argument:** FilenamePattern
     - **Description:** The filename pattern to update.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** AndroidManifest.xml
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionAngularFileTask 
-Applies a version to a named field in a Angular Environment.TS
+## VersionAngularFile 
+Applies a version to a named field in a Angular Environment.TS 
 ### YAML snippet 
-```
+``````
 # Version Angular Environment.TS File
 # Description - Applies a version to a named field in a Angular Environment.TS
 - task: VersionAngularFile
@@ -88,54 +88,54 @@ Applies a version to a named field in a Angular Environment.TS
      versionForJSONFileFormat: {1}.{2}.{3}.{4}
      FilenamePattern: environment.ts
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for assemblies files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** Injectversion
     - **Description:** If True no regex processing will be done to the build number. The build number must format must match the requirements of the 'Version Format for JSON File'
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
 - **Argument:** versionForJSONFileFormat
     - **Description:** Format of version number to apply as Version in the Angular Enviroment.TS File.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** {1}.{2}.{3}.{4}
 - **Argument:** FilenamePattern
     - **Description:** The filename pattern to update.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** environment.ts
 - **Argument:** Field
     - **Description:** The version field to update, if blank all version fields are updated usually "version": "1.1.1"
-    - **Type:** string
-    - **Required:** False
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** version
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionAPPXTask 
-Applies a version to a APPX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionAPPX 
+Applies a version to a APPX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version APPX manifest
 # Description - Applies a version to a APPX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionAPPX
@@ -146,39 +146,39 @@ Applies a version to a APPX manifest based on the build number. Based on Microso
      InjectVersion: False
      VersionRegex: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for APPX files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionAssembliesTask 
-Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionAssemblies 
+Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version .NET Assemblies
 # Description - Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionAssemblies
@@ -190,49 +190,49 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
      VersionRegex: \d+\.\d+\.\d+\.\d+
      FilenamePattern: AssemblyInfo.*
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for assemblies files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
 - **Argument:** FilenamePattern
     - **Description:** The filename pattern to update.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** AssemblyInfo.*
 - **Argument:** Field
     - **Description:** The version field to update, if blank all version fields are updated.
-    - **Type:** string
-    - **Required:** False
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** 
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionDacpacTask 
-Applies specified version number to all dacpac files in target folder
+## VersionDacpac 
+Applies specified version number to all dacpac files in target folder 
 ### YAML snippet 
-```
+``````
 # Version DacPacs
 # Description - Applies specified version number to all dacpac files in target folder
 - task: VersionDacpac
@@ -243,44 +243,44 @@ Applies specified version number to all dacpac files in target folder
      InjectVersion: False
      VersionRegex: \d+\.\d+\.\d+\.\d+
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for dacpac files, can be root as it will find all dacpacs recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, should be in format that matches Regex expression (in advanced settings)
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** ToolPath
     - **Description:** The path to the folder containing the files Microsoft.SqlServer.Dac.dll and Microsoft.SqlServer.Dac.Extensions.dll if not in default location
-    - **Type:** string
-    - **Required:** False
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** 
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionDotNetCoreAssembliesTask 
-Applies a version to a .NET Core assembly via the .cspro files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionDotNetCoreAssemblies 
+Applies a version to a .NET Core assembly via the .cspro files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version .NET Core Assemblies
 # Description - Applies a version to a .NET Core assembly via the .cspro files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionDotNetCoreAssemblies
@@ -292,54 +292,54 @@ Applies a version to a .NET Core assembly via the .cspro files based on the buil
      VersionRegex: \d+\.\d+\.\d+\.\d+
      FilenamePattern: .csproj
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for assemblies files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** Injectversion
     - **Description:** If True no regex processing will be done to the build number. The build number must format must match the requirements of the 'Version Format for JSON File'
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
 - **Argument:** FilenamePattern
     - **Description:** The filename pattern to update.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** .csproj
 - **Argument:** Field
     - **Description:** The version field to update, if blank all version fields are updated usually <version>1.1.1.1</version>.
-    - **Type:** string
-    - **Required:** False
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** 
 - **Argument:** AddDefault
     - **Description:** Adds the version field if no version field is found, and no other field name specified e.g. <version>1.1.1.1</version>.
-    - **Type:** boolean
-    - **Required:** False
+    - **Type:** boolean 
+    - **Required:** false
     - **Default (if defined):** False
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionJSONFileTask 
-Applies a version to a named field in a JSON File
+## VersionJSONFile 
+Applies a version to a named field in a JSON File 
 ### YAML snippet 
-```
+``````
 # Version JSON File
 # Description - Applies a version to a named field in a JSON File
 - task: VersionJSONFile
@@ -353,59 +353,59 @@ Applies a version to a named field in a JSON File
      versionForJSONFileFormat: {1}.{2}.{3}
      FilenamePattern: package.json
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for assemblies files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** recursion
     - **Description:** If true will search from specfied path for all matching files
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** True
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** useBuildNumberDirectly
     - **Description:** Use the version number parameter without any further processing
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
 - **Argument:** versionForJSONFileFormat
     - **Description:** Format of version number to apply as Version in the JSON File.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** {1}.{2}.{3}
 - **Argument:** FilenamePattern
     - **Description:** The filename pattern to update.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** package.json
 - **Argument:** Field
     - **Description:** The version field to update, if blank all version fields are updated usually "version": "1.1.1"
-    - **Type:** string
-    - **Required:** False
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** version
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionNuspecTask 
-Applies a version to a Nuspec manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionNuspec 
+Applies a version to a Nuspec manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version Nuspec package
 # Description - Applies a version to a Nuspec manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionNuspec
@@ -416,39 +416,39 @@ Applies a version to a Nuspec manifest based on the build number. Based on Micro
      InjectVersion: False
      VersionRegex: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
-    - **Description:** Source folder for VSIX files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Description:** Source folder for NuSpec files, can be root as it will find all files recursively
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' or provided as a complete version number e.g. 1.1.1.1
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
 ## VersionPowerShellModule 
-Applies specified version number to one or more PowerShell modules in a target folder.
+Applies specified version number to one or more PowerShell modules in a target folder. 
 ### YAML snippet 
-```
+``````
 # Version PowerShell Module
 # Description - Applies specified version number to one or more PowerShell modules in a target folder.
 - task: VersionPowerShellModule
@@ -459,39 +459,39 @@ Applies specified version number to one or more PowerShell modules in a target f
      InjectVersion: False
      VersionRegex: \d+\.\d+\.\d+\.\d+
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for PowerShell module files, can be root as it will find all module psd1 files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionSharepointAppManifestTask 
-Applies a version to a SharepointAppManifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionSharepointAppManifest 
+Applies a version to a SharepointAppManifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version Sharepoint App Manifest
 # Description - Applies a version to a SharepointAppManifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionSharepointAppManifest
@@ -502,39 +502,39 @@ Applies a version to a SharepointAppManifest based on the build number. Based on
      InjectVersion: False
      VersionRegex: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for SharepointAppManifest files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionVSIXTask 
-Applies a version to a VSIX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionVSIX 
+Applies a version to a VSIX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version VSIX package
 # Description - Applies a version to a VSIX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionVSIX
@@ -546,45 +546,43 @@ Applies a version to a VSIX manifest based on the build number. Based on Microso
      DigitMode: All
      VersionRegex: \d+\.\d+\.\d+\.\d+
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for VSIX files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' or provided as a complete version number e.g. 1.1.1.1
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
 - **Argument:** UseRegex
     - **Description:** If set a regex expression is used to extra the version number, in the form 1.1.1.1 from a build number. (For legacy reason inverse of 'Inject Version' on other tasks in family
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** true
 - **Argument:** DigitMode
     - **Description:** Select how many digits of the discovered version number to use.
-    - **Type:** pickList
-        - Two
-        - All
-    - **Required:** True
+    - **Type:** pickList 
+    - **Required:** true
     - **Default (if defined):** All
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionWixTask 
-Applies a version to a Wix manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+## VersionWix 
+Applies a version to a Wix manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
-```
+``````
 # Version Wix manifest
 # Description - Applies a version to a Wix manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionWix
@@ -596,38 +594,37 @@ Applies a version to a Wix manifest based on the build number. Based on Microsof
      InjectVersion: False
      VersionRegex: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
      OutputVersion: OutputedVersion
-```
+``````
 ### Arguments 
 - **Argument:** Path
     - **Description:** Source folder for Wix files, can be root as it will find all files recursively
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** File
     - **Description:** The name of include file contaong the version
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** InstallerVersion.wxi
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-#### Advanced
+"#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
-    - **Type:** boolean
-    - **Required:** True
+    - **Type:** boolean 
+    - **Required:** true
     - **Default (if defined):** False
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-#### Output
+"#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
-    - **Type:** string
-    - **Required:** True
+    - **Type:** string 
+    - **Required:** true
     - **Default (if defined):** OutputedVersion
-
