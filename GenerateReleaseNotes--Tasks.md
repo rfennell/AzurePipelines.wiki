@@ -123,7 +123,7 @@ Release templates are identical to a build template with an extra @@BUILDLOOP@@ 
 
 [For sample template files click here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
   
-##How the Template Works
+## How the Template Works
 What is done behind the scenes is that each line of the template is evaluated as a line of PowerShell in turn, the in memory versions of the objects are used to provide the runtime values. The available objects to get data from at runtime are
 
 * $release – the release details returned by the REST call Get Release Details (only available for release based usage of the task)
