@@ -278,11 +278,11 @@ Applies specified version number to all dacpac files in target folder
     - **Required:** true
     - **Default (if defined):** OutputedVersion
 ## VersionDotNetCoreAssemblies 
-Applies a version to a .NET Core assembly via the .cspro files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
+Applies a version to a .NET Core assembly via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version .NET Core Assemblies
-# Description - Applies a version to a .NET Core assembly via the .cspro files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+# Description - Applies a version to a .NET Core assembly via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionDotNetCoreAssemblies
   inputs: 
      # Required arguments
@@ -300,7 +300,7 @@ Applies a version to a .NET Core assembly via the .cspro files based on the buil
     - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
 - **Argument:** VersionNumber
-    - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' format
+    - **Description:** Version number to apply to files, can be extracted from the build name 'Build HelloWorld_00.00.00000.0' format
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
