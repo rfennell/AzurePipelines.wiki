@@ -1,8 +1,8 @@
 # Background
 
-This extension contains tasks that act as a supplement to the ones contained in the [Microsoft provided Azure DevTest Lab Extension](https://marketplace.visualstudio.com/items?itemName=ms-azuredevtestlabs.tasks). 
+This extension contains tasks that act as a supplement to the ones contained in the [Microsoft provided Azure DevTest Lab Extension](https://marketplace.visualstudio.com/items?itemName=ms-azuredevtestlabs.tasks).
 
-In the Microsoft extension, they have provided Virtual Machine management tasks including VM Creation and Deletion, but missed out the tasks to Start and Stop VMs. This extension aims to address this omission.  
+In the Microsoft extension, they have provided Virtual Machine management tasks including VM Creation and Deletion, but missed out the tasks to Start and Stop VMs. This extension aims to address this omission.
 
 The tasks in this extension are designed such that they can make uses of the same Azure RM VSTS Endpoint as the Microsoft DevLabs Tasks.
 
