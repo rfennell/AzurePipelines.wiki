@@ -52,6 +52,11 @@ Generates a release notes file in a format of your choice from the release histo
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** stopOnRedploy
+    - **Description:** Do not generate release notes of a re-deploy. If this is set, and a re-deploy occurs the task will succeeds with a warning
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
 "#### Outputs  
 - **Argument:** outputVariableName
     - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
