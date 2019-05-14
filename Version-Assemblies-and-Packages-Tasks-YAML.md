@@ -187,7 +187,6 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
      Path: $(Build.SourcesDirectory)
      VersionNumber: $(Build.BuildNumber)
      InjectVersion: False
-     VersionRegex: \d+\.\d+\.\d+\.\d+
      FilenamePattern: AssemblyInfo.*
      OutputVersion: OutputedVersion
 ``````
@@ -211,7 +210,7 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
     - **Type:** string 
-    - **Required:** true
+    - **Required:** false
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
 - **Argument:** FilenamePattern
     - **Description:** The filename pattern to update.
