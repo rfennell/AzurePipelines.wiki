@@ -117,7 +117,7 @@ Applies a version to a named field in a Angular Environment.TS
     - **Required:** true
     - **Default (if defined):** {1}.{2}.{3}.{4}
 - **Argument:** FilenamePattern
-    - **Description:** The filename pattern to update.
+    - **Description:** The filename pattern to update. Can be in the simple form 'environment.ts' or regex 'environment\.(.*)\.ts'
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** environment.ts
