@@ -112,4 +112,11 @@ The task takes three parameters
 
 Using the settings for the output file shown above, the release notes will be created in the specified folder, and will probably need be copied by a task such as 'Copy Files' to your final required location or email using a extension such as the [Send Email](https://marketplace.visualstudio.com/items?itemName=rvo.SendEmailTask) extension
 
+## Special handling if there are over 300 WI or Commits/Changesets
+If between you builds there are over 300 WI or Commits/Changesets an error will be thrown due to the limitations of the APIs 
+
+`##[error]Error: VS403474: You requested 313 work items which exceeds the limit of 200`
+
+If this is seen you need to set release variables `ReleaseNotes.Fix349.MaxCommits` and `ReleaseNotes.Fix349.MaxCommits` to a number bigger than 300. This switches to other (slower API) calls that bypass the limitation
+
 
