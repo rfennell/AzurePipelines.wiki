@@ -117,6 +117,8 @@ If between you builds there are over 300 WI or Commits/Changesets an error will 
 
 `##[error]Error: VS403474: You requested 313 work items which exceeds the limit of 200`
 
-If this is seen you need to set release variables `ReleaseNotes.Fix349.MaxCommits` and `ReleaseNotes.Fix349.MaxCommits` to a number bigger than 300. This switches to other (slower API) calls that bypass the limitation
+If this is seen you need to 
+- enable the fix set variable `ReleaseNotes.Fix349` to true
+- You can set the max items are then `ReleaseNotes.Fix349.MaxCommits` & `ReleaseNotes.Fix349.MaxWorkItems`
 
 
