@@ -1,9 +1,9 @@
-Note that this is a PowerShell based task so will only run on Windows based agent. If you need a cross platform version please look at [my alternative Node.JS based version](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) 
+Note that this is a PowerShell based task so will only run on Windows based agent. If you need a cross platform version please look at [my alternative Node.JS based version](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task)
 
 # Summary
 * Written in PowerShell
 * Requires a Windows based build/release agents
-* Can be used in VSTS builds and releases
+* Can be used in Azure DevOps Pipeline builds and releases
 * Uses custom logic to work out the work items and commits/changesets associated with the build/release
 
 # Usage
@@ -16,113 +16,113 @@ This task generates a release notes file as part of a VSTS/TFS Build and/or Rele
 The output for a build based report using Markdown might be something like the following:
 
 > Release notes for build SampleSolution.Master
-> 
+>
 > Build Number: 20160229.3
 > Build started: 29/02/16 15:47:58
 > Source Branch: refs/heads/master
-> 
+>
 > Associated work items
-> 
+>
 > Task 60 [Assigned by: Bill <TYPHOONTFS\Bill>] Design WP8 client
 > Associated change sets/commits
-> 
+>
 > ID bf9be94e61f71f87cb068353f58e860b982a2b4b Added a template
 > ID 8c3f8f9817606e48f37f8e6d25b5a212230d7a86 Start of the project
 
 ## Description of Types of Template
-[A range of sample template files can be found here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
+[A range of sample template files can be found here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates)
 
 The use of a template allows the user to define the layout and fields shown in the release notes document. It is basically a markdown file (or other format of your choice) with tags to denote the fields (the properties on the JSON response objects returned from the VSTS REST API) to be replaced when the tool generates the report file.
 
 The only real change from standard markdown is the use of the @@TAG@@ blocks to denote areas that should be looped over i.e: the points where we get the details of all the work items and commits associated with the build.
 
-### A Basic Build Template 
+### A Basic Build Template
 A sample template for a build based report is shown below. It lists the build summary details and core details of each associated changeset/commit and work item.
 
-    # Release notes for build $(Build.DefinitionName)   
-    **Build Number**  : $($build.buildnumber)    
-    **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)     
-    **Source Branch** : $($build.sourceBranch)  
-    ### Associated work items  
-    @@WILOOP@@  
-    * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title') 
-    @@WILOOP@@  
-    ### Associated change sets/commits  
-    @@CSLOOP@@  
-    * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)    
-    @@CSLOOP@@   
+    # Release notes for build $(Build.DefinitionName)
+    **Build Number**  : $($build.buildnumber)
+    **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)
+    **Source Branch** : $($build.sourceBranch)
+    ### Associated work items
+    @@WILOOP@@
+    * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title')
+    @@WILOOP@@
+    ### Associated change sets/commits
+    @@CSLOOP@@
+    * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)
+    @@CSLOOP@@
 
 * Note 1: We can return the builds startTime and/or finishTime, remember if you are running the template within an automated build the build by definition has not finished so the finishTime property is empty to can’t be parsed. This does not stop the generation of the release notes, but an error is logged in the build logs.
 * Note 2: We have some special handling in the @@CSLOOP@@ section, we include both the changesetid and the commitid values, only one of there will contain a value, the other is blank. Thus allowing the template to work for both GIT and TFVC builds. Also note if a Git commit is on a remote Git repo (not VSTS or TFS) then the details available are reduced.
 
 This give an output as follows
 
-> #Release notes for build Validate-ReleaseNotesTask.Master  
-> **Build Number**  : 20160325.12    
-> **Build started** : 25/03/16 09:07:47     
-> **Source Branch** : refs/heads/master  
-> ###Associated work items  
+> #Release notes for build Validate-ReleaseNotesTask.Master
+> **Build Number**  : 20160325.12
+> **Build started** : 25/03/16 09:07:47
+> **Source Branch** : refs/heads/master
+> ###Associated work items
 > None
-> ###Associated change sets/commits  
-> * **ID 4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f** Added a more dump based    
-> * **ID 3205f570a9866be5b837f88660866741cc404716** Corrected content    
+> ###Associated change sets/commits
+> * **ID 4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f** Added a more dump based
+> * **ID 3205f570a9866be5b837f88660866741cc404716** Corrected content
 
 ### Template that 'dumps' out available values
 This version of the template file dumps out all the available fields to help you find all the options open to you.
 
-    # Release notes for build $(Build.DefinitionName) 
-    $($build)    
-    ### Associated work items  
-    @@WILOOP@@  
-    * $($widetail) 
-    @@WILOOP@@  
-    ### Associated change sets/commits  
-    @@CSLOOP@@  
-    * $($csdetail)    
-    @@CSLOOP@@   
+    # Release notes for build $(Build.DefinitionName)
+    $($build)
+    ### Associated work items
+    @@WILOOP@@
+    * $($widetail)
+    @@WILOOP@@
+    ### Associated change sets/commits
+    @@CSLOOP@@
+    * $($csdetail)
+    @@CSLOOP@@
 
 This give an output as follows
 
-> #Release notes for build Validate-ReleaseNotesTask.Master  
-> @{_links=; plans=System.Object[]; id=330; buildNumber=20160325.12; status=inProgress; queueTime=2016-03-25T09:07:44.7394253Z; startTime=2016-03-25T09:07:47.6398974Z; url=https://xxx.visualstudio.com/DefaultCollection/670b3a60-2021-47ab-a88b-d76ebd888a2f/_apis/build/Builds/330; definition=; buildNumberRevision=12; project=; uri=vstfs:///Build/Build/330; sourceBranch=refs/heads/master; sourceVersion=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; queue=; priority=normal; reason=manual; requestedFor=; requestedBy=; lastChangedDate=2016-03-25T09:07:47.317Z; lastChangedBy=; parameters={"system.debug":"false","BuildConfiguration":"release","BuildPlatform":"any cpu"}; orchestrationPlan=; logs=; repository=; keepForever=False}    
-> ###Associated work items  
+> #Release notes for build Validate-ReleaseNotesTask.Master
+> @{_links=; plans=System.Object[]; id=330; buildNumber=20160325.12; status=inProgress; queueTime=2016-03-25T09:07:44.7394253Z; startTime=2016-03-25T09:07:47.6398974Z; url=https://xxx.visualstudio.com/DefaultCollection/670b3a60-2021-47ab-a88b-d76ebd888a2f/_apis/build/Builds/330; definition=; buildNumberRevision=12; project=; uri=vstfs:///Build/Build/330; sourceBranch=refs/heads/master; sourceVersion=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; queue=; priority=normal; reason=manual; requestedFor=; requestedBy=; lastChangedDate=2016-03-25T09:07:47.317Z; lastChangedBy=; parameters={"system.debug":"false","BuildConfiguration":"release","BuildPlatform":"any cpu"}; orchestrationPlan=; logs=; repository=; keepForever=False}
+> ###Associated work items
 > None
-> ###Associated change sets/commits  
-> * @{treeId=70442c2d1cec4465105fa7169fa1261d533312b9; push=; commitId=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; author=; committer=; comment=Added a more dump based; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; _links=}    
-> * @{treeId=07a1d5b2ed943500667961e8af6c585d6834d1ae; push=; commitId=3205f570a9866be5b837f88660866741cc404716; author=; committer=; comment=Corrected content; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/3205f570a9866be5b837f88660866741cc404716; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/3205f570a9866be5b837f88660866741cc404716; _links=}    
+> ###Associated change sets/commits
+> * @{treeId=70442c2d1cec4465105fa7169fa1261d533312b9; push=; commitId=4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; author=; committer=; comment=Added a more dump based; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/4e9b75b4a9d3b64a5e6abf9975b9ed1a1c29682f; _links=}
+> * @{treeId=07a1d5b2ed943500667961e8af6c585d6834d1ae; push=; commitId=3205f570a9866be5b837f88660866741cc404716; author=; committer=; comment=Corrected content; parents=System.Object[]; url=https://xxx.visualstudio.com/DefaultCollection/_apis/git/repositories/bebd0ae2-405d-4c0a-b9c5-36ea94c1bf59/commits/3205f570a9866be5b837f88660866741cc404716; remoteUrl=https://xxx.visualstudio.com/DefaultCollection/GitHub/_git/VSTSBuildTaskValidation/commit/3205f570a9866be5b837f88660866741cc404716; _links=}
 
 ### Release Templates
 Release templates are identical to a build template with an extra @@BUILDLOOP@@ tag
 
-    # Release notes for release $(Build.DefinitionName) 
+    # Release notes for release $(Build.DefinitionName)
     **Release Number**  : $($release.name)
-    **Release completed** $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$release.modifiedOn) 
+    **Release completed** $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$release.modifiedOn)
 
     **Changes since last successful release to '$stagename'**
-    **Including releases:**    $(($releases | select-object -ExpandProperty name) -join ", " )   
+    **Including releases:**    $(($releases | select-object -ExpandProperty name) -join ", " )
 
-    ## Builds  
+    ## Builds
     @@BUILDLOOP@@
-    ###$($build.definition.name) 
-    # Release notes for build $defname  
-    **Build Number**  : $($build.buildnumber)    
-    **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)     
-    **Source Branch** : $($build.sourceBranch)  
-    ###Associated work items  
-    @@WILOOP@@  
-    * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title') 
-    @@WILOOP@@  
-    ### Associated change sets/commits  
-    @@CSLOOP@@  
-    * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)    
-    @@CSLOOP@@   
+    ###$($build.definition.name)
+    # Release notes for build $defname
+    **Build Number**  : $($build.buildnumber)
+    **Build started** : $("{0:dd/MM/yy HH:mm:ss}" -f [datetime]$build.startTime)
+    **Source Branch** : $($build.sourceBranch)
+    ###Associated work items
+    @@WILOOP@@
+    * **$($widetail.fields.'System.WorkItemType') $($widetail.id)** [Assigned by: $($widetail.fields.'System.AssignedTo')]     $($widetail.fields.'System.Title')
+    @@WILOOP@@
+    ### Associated change sets/commits
+    @@CSLOOP@@
+    * **ID $($csdetail.changesetid)$($csdetail.commitid)** $($csdetail.comment)
+    @@CSLOOP@@
 
     ----------
 
     @@BUILDLOOP@@
 
-[For sample template files click here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates) 
-  
+[For sample template files click here](https://github.com/rfennell/vNextBuild/tree/master/SampleTemplates)
+
 ## How the Template Works
 What is done behind the scenes is that each line of the template is evaluated as a line of PowerShell in turn, the in memory versions of the objects are used to provide the runtime values. The available objects to get data from at runtime are
 
