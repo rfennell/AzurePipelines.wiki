@@ -18,7 +18,7 @@ Set Retension on a Build
     - **Required:** true
     - **Default (if defined):** Prime
 - **Argument:** artifacts
-    - **Description:** A comma separated list of artifacts
+    - **Description:** A comma separated list of build artifacts
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
