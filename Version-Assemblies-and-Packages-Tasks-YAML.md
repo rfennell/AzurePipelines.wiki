@@ -170,6 +170,7 @@ Applies a version to a .NET Core assembly via the .csproj files based on the bui
      Injectversion: False
      VersionRegex: \d+\.\d+\.\d+\.\d+
      FilenamePattern: .csproj
+     SDKNames: Microsoft.NET.Sdk
      OutputVersion: OutputedVersion
 ``````
 ### Arguments 
