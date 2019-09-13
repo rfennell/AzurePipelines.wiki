@@ -11,6 +11,7 @@ A tools to update or create a WIKI based in a Git repo
      # Required arguments
      repo: 
      filename: 
+     replaceFile: True
      contents: 
      sourceFile: 
      message: 
@@ -29,6 +30,11 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
+- **Argument:** replaceFile
+    - **Description:** Replace the file in the WIKI
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
 - **Argument:** dataIsFile
     - **Description:** If true will upload a file, if false the upload is the content provided
     - **Type:** boolean 
@@ -59,25 +65,3 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
-"#### Authentication  
-- **Argument:** useAgentToken
-    - **Description:** If true use the built in agent OAUTH token. OAUTH script access must be enabled for the agent
-    - **Type:** boolean 
-    - **Required:** false
-    - **Default (if defined):** False
-- **Argument:** user
-    - **Description:** The username for authentication
-    - **Type:** string 
-    - **Required:** false
-    - **Default (if defined):** 
-- **Argument:** password
-    - **Description:** The password/PAT for authentication (recommended stored as secret variable)
-    - **Type:** string 
-    - **Required:** false
-    - **Default (if defined):** 
-"#### Advanced  
-- **Argument:** localpath
-    - **Description:** Path to clone into
-    - **Type:** string 
-    - **Required:** true
-    - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
