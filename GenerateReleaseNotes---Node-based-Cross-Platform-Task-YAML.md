@@ -6,7 +6,7 @@ Generates a release notes file in a format of your choice from the release histo
 ``````
 # Generate Release Notes XPlatform
 # Description - Generates a release notes file in a format of your choice from the release history
-- task: XplatGenerateReleaseNotes
+- task: XplatGenerateReleaseNotes@2
   inputs: 
      # Required arguments
      outputfile: 
