@@ -4,9 +4,9 @@ The 'Generate Release Notes (Crossplatform)' package contains the following task
 Generates a release notes file in a format of your choice from the release history 
 ### YAML snippet 
 ``````
-# Generate Release Notes XPlatform
+# Generate Release Notes (Crossplatform)
 # Description - Generates a release notes file in a format of your choice from the release history
-- task: XplatGenerateReleaseNotes@2
+- task: XplatGenerateReleaseNotes
   inputs: 
      # Required arguments
      outputfile: 
