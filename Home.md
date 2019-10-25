@@ -11,11 +11,11 @@
 - [GenerateReleaseNotes task (Original PowerShell Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML)
 - [GenerateReleaseNotes task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task-YAML)
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML)
-- [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
 - [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks-YAML)
 - [WIKI Updater tasks](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks-YAML)
 - [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator-YAML)
 #### Deprecated
 - **DEPRECATED** [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML) 
+- **DEPRECATED** [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML)
 
