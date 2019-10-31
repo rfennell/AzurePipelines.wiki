@@ -228,6 +228,7 @@ Applies a version to a Nuspec manifest based on the build number. Based on Micro
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
+     Filename: *.nuspec
      VersionNumber: $(Build.BuildNumber)
      InjectVersion: False
      VersionRegex: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
@@ -239,6 +240,11 @@ Applies a version to a Nuspec manifest based on the build number. Based on Micro
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.SourcesDirectory)
+- **Argument:** Filename
+    - **Description:** The fiename pattern to search for recursively
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** *.nuspec
 - **Argument:** VersionNumber
     - **Description:** Version number to apply to files, can be extraced from the build name 'Build HelloWorld_00.00.00000.0' or provided as a complete version number e.g. 1.1.1.1
     - **Type:** string 
