@@ -21,12 +21,12 @@ A tools to update or create a WIKI based in a Git repo
 ``````
 ### Arguments 
 - **Argument:** repo
-    - **Description:** The repo URL to clone e.g dev.azure.com/richardfennell/Git%20project/_git/Git-project.wiki
+    - **Description:** The repo URL to clone e.g dev.azure.com/richardfennell/Git%20project/_git/Git-project.wiki. See documentation for more details https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
 - **Argument:** filename
-    - **Description:** The name of the file (page) that will be updated or created e.g. page.md
+    - **Description:** The name of the file (page) that will be updated or created, must end in .md else it will not appear on the WIKI e.g. page.md
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
@@ -41,12 +41,12 @@ A tools to update or create a WIKI based in a Git repo
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** contents
-    - **Description:** The contents to write to the file
+    - **Description:** If DataIsFile is false, this text to save in the file, can be the output from another task passed as pipeline variable
     - **Type:** multiLine 
     - **Required:** true
     - **Default (if defined):** 
 - **Argument:** sourceFile
-    - **Description:** The filename to upload
+    - **Description:** If DataIsFile is true, this is the filename to upload, will be renamed to the value of the 'filename' parameter
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
