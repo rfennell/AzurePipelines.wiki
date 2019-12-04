@@ -1,11 +1,11 @@
-# Generate Release Notes Build Task 
-The 'Generate Release Notes Build Task' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
+# Generate Release Notes Build Task (PowerShell) 
+The 'Generate Release Notes Build Task (PowerShell)' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
 ## GenerateReleaseNotes 
-Generates a release notes file in a format of your choice for Azure DevOps Pipeline Builds or Releases 
+Generates a release notes file in a format of your choice for Azure DevOps Pipeline Builds or Releases. Windows based agents only 
 ### YAML snippet 
 ``````
-# Generate Release Notes for Pipeline Builds or Releases
-# Description - Generates a release notes file in a format of your choice for Azure DevOps Pipeline Builds or Releases
+# Generate Release Notes for Pipeline Builds or Releases (PowerShell)
+# Description - Generates a release notes file in a format of your choice for Azure DevOps Pipeline Builds or Releases. Windows based agents only
 - task: GenerateReleaseNotes
   inputs: 
      # Required arguments
