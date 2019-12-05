@@ -14,6 +14,7 @@ Generates a release notes file in a format of your choice from the build or rele
      templatefile: 
      inlinetemplate: 
      delimiter: :
+     fieldEquality: =
 ``````
 ### Arguments 
 - **Argument:** outputfile
