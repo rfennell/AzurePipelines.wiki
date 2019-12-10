@@ -12,6 +12,7 @@ A tools to update or create a WIKI based in a Git repo
      repo: 
      filename: 
      replaceFile: True
+     appendToFile: True
      contents: 
      sourceFile: 
      message: 
@@ -32,6 +33,11 @@ A tools to update or create a WIKI based in a Git repo
     - **Default (if defined):** 
 - **Argument:** replaceFile
     - **Description:** Replace the file in the WIKI
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
+- **Argument:** appendToFile
+    - **Description:** Append to end of file in the WIKI if not replacing file
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** True
