@@ -67,7 +67,7 @@ A tools to update or create a WIKI based in a Git repo
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** tag
-    - **Description:** Tag to commit to repo
+    - **Description:** Tag text to commit to repo
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
