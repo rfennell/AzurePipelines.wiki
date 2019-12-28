@@ -10,6 +10,7 @@ Set Retension on a Build
   inputs: 
      # Required arguments
      mode: Prime
+     usePSCore: False
 ``````
 ### Arguments 
 - **Argument:** mode
@@ -40,6 +41,7 @@ Set variable on a build defintion
      variable: 
      mode: Manual
      value: 
+     usePSCore: False
 ``````
 ### Arguments 
 - **Argument:** buildmode
@@ -71,7 +73,7 @@ Set variable on a build defintion
 Get the current value of a specified build defintion variable. 
 ### YAML snippet 
 ``````
-# Set variable in current build from another build
+# Get Build Definition Variable
 # Description - Get the current value of a specified build defintion variable.
 - task: GetBuildDefinitionVariableValueTask
   inputs: 
@@ -79,6 +81,7 @@ Get the current value of a specified build defintion variable.
      builddefinitionname: 
      variable: 
      localVariable: 
+     usePSCore: False
 ``````
 ### Arguments 
 - **Argument:** builddefinitionname
