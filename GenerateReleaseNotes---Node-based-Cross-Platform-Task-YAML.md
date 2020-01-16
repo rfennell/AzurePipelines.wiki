@@ -37,3 +37,45 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** multiLine 
     - **Required:** true
     - **Default (if defined):** 
+"#### Advanced  
+- **Argument:** emptySetText
+    - **Description:** This is the text that will be placed in the generated release notes if there are no work items or changesets/commits.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** None
+- **Argument:** delimiter
+    - **Description:** The delimiter is used to separate field filter and tags in the @@WILOOP:TAG1:TAG2@@ block markers. Default is :
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** :
+- **Argument:** fieldEquality
+    - **Description:** The field equality symbol used to in field filter e.g. @@WILOOP:System.Title=123@@ block markers. The default is =
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** =
+- **Argument:** overrideStageName
+    - **Description:** If set uses this stage name to find the last succesful deployment, as opposed to the currently active stage (Release usage only)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** stopOnRedeploy
+    - **Description:** Do not generate release notes of a re-deploy. If this is set, and a re-deploy occurs the task will succeeds with a warning
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** sortWi
+    - **Description:** If true will sort work items by type, if false then it will leave the work items in default order
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** showOnlyPrimary
+    - **Description:** If true only show WI/CS associated with primary release artifact
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+"#### Outputs  
+- **Argument:** outputVariableName
+    - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
