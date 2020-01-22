@@ -8,13 +8,16 @@
 #### Currently Supported
 - [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task-YAML)
 - [DevTest Lab Tasks](https://github.com/rfennell/AzurePipelines/wiki/DevTestLabs) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/DevTestLabs-YAML)
-- [GenerateReleaseNotes task (Original PowerShell Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML)
 - [GenerateReleaseNotes task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task-YAML)
-- [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
 - [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks-YAML)
 - [WIKI Updater tasks](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks-YAML)
 - [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator-YAML)
+
+#### No planned future work, moving towards deprecated
+- [GenerateReleaseNotes task (Original PowerShell Based) recommended that the GenerateReleaseNotes task (Newer Typescript/Node.JS Based) is used in its place](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML)
+- [Pester task in the process of being replaced by a new extension from the Pester organistion](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML)
+
 #### Deprecated
 - **DEPRECATED** [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML) 
 - **DEPRECATED** [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML)
