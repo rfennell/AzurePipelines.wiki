@@ -79,7 +79,7 @@ The URL used for authenticated connection to a repo is in the form
 const remote = `https://${user}:${password}@${repo}`;
 ```
 
-#### Automated authnetication OAUTH to Azure DevOps hosted Repos
+#### Automated authentication OAUTH to Azure DevOps hosted Repos
 If using the OAUTH token then the **${user}** and the **${password}** are managed by the task. 
 
 #### Manual Management of Authentication
