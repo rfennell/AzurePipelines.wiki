@@ -103,3 +103,8 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
+- **Argument:** injectExtraHeader
+    - **Description:** To address #613 injects extraHeader value into all clone operations
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
