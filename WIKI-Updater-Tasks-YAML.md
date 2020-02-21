@@ -81,3 +81,25 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
+"#### Authentication  
+- **Argument:** useAgentToken
+    - **Description:** If true use the built in agent OAUTH token. OAUTH script access must be enabled for the agent
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** user
+    - **Description:** The username for authentication
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** password
+    - **Description:** The password/PAT for authentication (recommended stored as secret variable)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+"#### Advanced  
+- **Argument:** localpath
+    - **Description:** Path to clone into
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
