@@ -104,7 +104,7 @@ A tools to update or create a WIKI based in a Git repo
     - **Required:** true
     - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
 - **Argument:** injectExtraHeader
-    - **Description:** To address #613 injects extraHeader value into all clone operations
+    - **Description:** If set to true, credentials are passed as a header value. If false, the default, they are passed in te URL. To address #613 which is seen on some on-prem instances
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
