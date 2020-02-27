@@ -10,9 +10,6 @@ Generates release notes for a build or release. the file can be a format of your
 * V1 which used the preview APIs and is required if using TFS 2018 as this only has older APIs. This version is not longer shipped in extension download from [GitHub](https://github.com/rfennell/AzurePipelines/releases/tag/XPlat-2.6.9)
 * V2 was a complete rewrite by [@gregpakes](https://github.com/gregpakes) using the Node Azure DevOps SDK, with minor but breaking changes in the template format and that oAuth needs enabling on the agent running the tasks .
 
-## Known Issues for GitHub related usage
-If your build or release is targeting a GitHub hosted repo then only the first line of the commit comment will be returned if the repo is marked as private. All details will be returned if it is a public repo. [This is a known and tracked issue](https://github.com/rfennell/AzurePipelines/issues/620)
-
 # Usage
 As with my original [PowerShell based Release Notes task](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks), this task generates a release notes file based on a template passed into the tool.  
 
