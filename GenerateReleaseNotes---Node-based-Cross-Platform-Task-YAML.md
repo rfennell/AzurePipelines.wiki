@@ -15,6 +15,7 @@ Generates a release notes file in a format of your choice from the build or rele
      inlinetemplate: 
      delimiter: :
      fieldEquality: =
+     anyFieldContent: *
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -53,6 +54,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** =
+- **Argument:** anyFieldContent
+    - **Description:** The value to put in WILOOP constructs to match any contents e.g. @@WILOOP:System.Title=*@@. The default is *
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** *
 - **Argument:** overrideStageName
     - **Description:** If set uses this stage name to find the last succesful deployment, as opposed to the currently active stage (Release usage only)
     - **Type:** string 
