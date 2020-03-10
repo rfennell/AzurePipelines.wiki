@@ -79,6 +79,12 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+"#### Handlebars  
+- **Argument:** customHandlebarsExtensionCode
+    - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo: function () {return 'Returns foo';}};
+    - **Type:** multiLine 
+    - **Required:** false
+    - **Default (if defined):** 
 "#### Outputs  
 - **Argument:** outputVariableName
     - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
