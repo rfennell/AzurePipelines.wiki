@@ -16,8 +16,8 @@
 - [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator-YAML)
 
 #### No planned future work, moving towards deprecated
-- [GenerateReleaseNotes task (Original PowerShell Based) recommended that the GenerateReleaseNotes task (Newer Typescript/Node.JS Based) is used in its place](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML)
-- [Pester task in the process of being replaced by a new extension from the Pester organistion](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML)
+- [GenerateReleaseNotes task (Original PowerShell Based](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML) - recommended that the GenerateReleaseNotes task (Newer Typescript/Node.JS Based) is used in its place
+- [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML) -  in the process of being replaced by a new extension from the Pester organisation
 
 #### Deprecated
 - **DEPRECATED** [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML) 
