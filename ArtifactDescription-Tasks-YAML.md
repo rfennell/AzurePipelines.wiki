@@ -1,0 +1,20 @@
+# ArtifactDescription Tasks 
+The 'ArtifactDescription Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
+## ArtifactDescriptionTask 
+A task to get the PR reason from the default artifact 
+### YAML snippet 
+``````
+# Get Git Artifact PR Reason
+# Description - A task to get the PR reason from the default artifact
+- task: ArtifactDescriptionTask
+  inputs: 
+     # Required arguments
+     OutputText: OutputedText
+``````
+### Arguments 
+"#### Output  
+- **Argument:** OutputText
+    - **Description:** The PR reason if present for the default artifact that triggerd the release.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** OutputedText

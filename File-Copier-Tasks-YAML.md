@@ -76,6 +76,22 @@ Gets the contents of a remote TFS server build's drop location
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** <Lastest Build>
+"#### Advanced  
+- **Argument:** username
+    - **Description:** User name to access remote server (if blank default creds. used)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** password
+    - **Description:** Password to access remote server (if blank default creds. used)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** localdir
+    - **Description:** The root directory to store the artifact in, defaults to $(SYSTEM.ARTIFACTSDIRECTORY)
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** $(SYSTEM.ARTIFACTSDIRECTORY)
 ## XmlFileUpdateTask 
 Update an attribute in an Xml file based on XPath filter 
 ### YAML snippet 

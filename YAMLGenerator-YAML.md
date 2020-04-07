@@ -23,3 +23,14 @@ Generate YAML documentation for the Azure DevOps Extension
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.ArtifactStagingDirectory)
+"#### Advanced  
+- **Argument:** filePrefix
+    - **Description:** Prefix for filename, if not set the <extension ID>-YAML.md will be used
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** copyReadme
+    - **Description:** If true also copies the extension readme.md as <extension ID>.md 
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
