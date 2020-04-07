@@ -1,4 +1,4 @@
-![Screenshot](https://github.com/rfennell/vNextBuild/wiki/images/YAMLpipeline.png)
+![Screenshot](https://raw.githubusercontent.com/wiki/rfennell/AzurePipelines/images/YAMLpipeline.PNG)
 
 My pipeline performs a number of stages, [you can find a sample here](https://github.com/rfennell/AzurePipelines/blob/master/Extensions/ArtifactDescription/azure-pipelines.yml). Note that I have made every effort to extract variables into variable groups to aid reuse of the pipeline definition. I have added documentation in the pipeline as to where variable are stored and what they are used for.
 
