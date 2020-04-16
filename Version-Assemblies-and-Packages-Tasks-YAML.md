@@ -603,6 +603,7 @@ Applies a version to a Wix manifest based on the build number. Based on Microsof
      VersionNumber: $(Build.BuildNumber)
      InjectVersion: False
      VersionRegex: (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
+     FieldsToMatch: MajorVersion,MinorVersion,BuildNumber,Revision,FullVersion
      OutputVersion: OutputedVersion
 ``````
 ### Arguments 
@@ -632,6 +633,11 @@ Applies a version to a Wix manifest based on the build number. Based on Microsof
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
+- **Argument:** FieldsToMatch
+    - **Description:** The list of five field names that will be updated in the wxi file.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** MajorVersion,MinorVersion,BuildNumber,Revision,FullVersion
 "#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
