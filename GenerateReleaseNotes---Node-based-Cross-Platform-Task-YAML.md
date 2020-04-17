@@ -79,6 +79,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** searchCrossProjectForPRs
+    - **Description:** If true will try to match commits to Azure DevOps PR cross project within the organisation, if false only searches the Team Project
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
 "#### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo: function () {return 'Returns foo';}};
