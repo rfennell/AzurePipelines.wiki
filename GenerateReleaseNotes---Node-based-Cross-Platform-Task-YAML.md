@@ -38,7 +38,7 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** multiLine 
     - **Required:** true
     - **Default (if defined):** 
-"#### Advanced  
+#### Advanced  
 - **Argument:** emptySetText
     - **Description:** This is the text that will be placed in the generated release notes if there are no work items or changesets/commits.
     - **Type:** string 
