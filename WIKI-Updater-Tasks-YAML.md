@@ -81,7 +81,7 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
-"#### Authentication  
+#### Authentication  
 - **Argument:** useAgentToken
     - **Description:** If true use the built in agent OAUTH token. OAUTH script access must be enabled for the agent
     - **Type:** boolean 
@@ -97,7 +97,7 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
-"#### Advanced  
+#### Advanced  
 - **Argument:** localpath
     - **Description:** Path to clone into
     - **Type:** string 
@@ -108,3 +108,8 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** branch
+    - **Description:** The name of the pre-existing branch to checkout prior to committing the change, defaults to empty, so no checkout is done and writes are done to the default master branch
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
