@@ -1,11 +1,11 @@
 # WIKI Updater Tasks 
 The 'WIKI Updater Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
 ## WikiUpdaterTask 
-A tools to update or create a WIKI based in a Git repo 
+A tools to update or create a WIKI based in a Git repo  
 ### YAML snippet 
 ``````
 # Git based WIKI Updater from Black Marble
-# Description - A tools to update or create a WIKI based in a Git repo
+# Description - A tools to update or create a WIKI based in a Git repo 
 - task: WikiUpdaterTask
   inputs: 
      # Required arguments
@@ -25,6 +25,11 @@ A tools to update or create a WIKI based in a Git repo
     - **Description:** The repo URL to clone e.g dev.azure.com/richardfennell/Git%20project/_git/Git-project.wiki. See documentation for more details https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks
     - **Type:** string 
     - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** branch
+    - **Description:** The name of the pre-existing branch to checkout prior to committing the change, defaults to empty, so no checkout is done and commits are done to the default 'master' branch
+    - **Type:** string 
+    - **Required:** false
     - **Default (if defined):** 
 - **Argument:** filename
     - **Description:** The name of the file (page) that will be updated or created, must end in .md else it will not appear on the WIKI e.g. page.md
@@ -108,8 +113,3 @@ A tools to update or create a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
-- **Argument:** branch
-    - **Description:** The name of the pre-existing branch to checkout prior to committing the change, defaults to empty, so no checkout is done and writes are done to the default master branch
-    - **Type:** string 
-    - **Required:** false
-    - **Default (if defined):** 
