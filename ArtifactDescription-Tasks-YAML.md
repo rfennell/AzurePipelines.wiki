@@ -12,9 +12,9 @@ A task to get the PR reason from the default artifact
      OutputText: OutputedText
 ``````
 ### Arguments 
-"#### Output  
+#### Output  
 - **Argument:** OutputText
-    - **Description:** The PR reason if present for the default artifact that triggerd the release.
+    - **Description:** The PR title (if present) for the default artifact that triggered the release.
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedText
