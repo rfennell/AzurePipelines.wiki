@@ -13,7 +13,7 @@
 - [GenerateReleaseNotes task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task-YAML)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
 - [WIKI Updater tasks](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks-YAML)
-- [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAMLGenerator-YAML)
+- [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAML-Documentation-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAML-Documentation-Tasks-YAML)
 
 #### No planned future work, moving towards deprecated
 - [GenerateReleaseNotes task (Original PowerShell Based](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML) - recommended that the GenerateReleaseNotes task (Newer Typescript/Node.JS Based) is used in its place
