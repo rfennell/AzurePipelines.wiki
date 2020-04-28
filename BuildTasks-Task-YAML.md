@@ -28,6 +28,17 @@ Set Retension on a Build
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** True
+#### Advanced  
+- **Argument:** usedefaultcreds
+    - **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** usePSCore
+    - **Description:** On a Windows agent, if set will run Pester tests with 'pwsh', if false will use 'PowerShell.exe'. On Non-Windows agents 'pwsh' always used
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
 ## BuildVariableTask 
 Set variable on a build defintion 
 ### YAML snippet 
@@ -69,6 +80,17 @@ Set variable on a build defintion
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
+#### Advanced  
+- **Argument:** usedefaultcreds
+    - **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** usePSCore
+    - **Description:** On a Windows agent, if set will run Pester tests with 'pwsh', if false will use 'PowerShell.exe'. On Non-Windows agents 'pwsh' always used
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
 ## GetBuildDefinitionVariableValueTask 
 Get the current value of a specified build defintion variable. 
 ### YAML snippet 
@@ -99,3 +121,14 @@ Get the current value of a specified build defintion variable.
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
+#### Advanced  
+- **Argument:** usedefaultcreds
+    - **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** usePSCore
+    - **Description:** On a Windows agent, if set will run Pester tests with 'pwsh', if false will use 'PowerShell.exe'. On Non-Windows agents 'pwsh' always used
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
