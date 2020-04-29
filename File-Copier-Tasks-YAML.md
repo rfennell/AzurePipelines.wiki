@@ -76,7 +76,7 @@ Gets the contents of a remote TFS server build's drop location
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** <Lastest Build>
-"#### Advanced  
+#### Advanced  
 - **Argument:** username
     - **Description:** User name to access remote server (if blank default creds. used)
     - **Type:** string 
