@@ -50,7 +50,7 @@ Applies a version to an Android Manifest via the versionCode property based on t
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
-"#### Advanced  
+#### Advanced  
 - **Argument:** Injectversion
     - **Description:** If True no regex processing will be done to the build number. The build number must format must match the requirements of the 'Version Name Pattern' and 'Version Code Pattern'
     - **Type:** boolean 
@@ -66,7 +66,7 @@ Applies a version to an Android Manifest via the versionCode property based on t
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** AndroidManifest.xml
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -100,7 +100,7 @@ Applies a version to a named field in a Angular Environment.TS
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** Injectversion
     - **Description:** If True no regex processing will be done to the build number. The build number must format must match the requirements of the 'Version Format for JSON File'
     - **Type:** boolean 
@@ -126,7 +126,7 @@ Applies a version to a named field in a Angular Environment.TS
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** version
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -158,7 +158,7 @@ Applies a version to a APPX manifest based on the build number. Based on Microso
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
     - **Type:** boolean 
@@ -169,7 +169,7 @@ Applies a version to a APPX manifest based on the build number. Based on Microso
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -201,7 +201,7 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
     - **Type:** boolean 
@@ -222,7 +222,7 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -254,7 +254,7 @@ Applies specified version number to all dacpac files in target folder
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** ToolPath
     - **Description:** The path to the folder containing the files Microsoft.SqlServer.Dac.dll and Microsoft.SqlServer.Dac.Extensions.dll if not in default location
     - **Type:** string 
@@ -270,7 +270,7 @@ Applies specified version number to all dacpac files in target folder
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -303,7 +303,7 @@ Applies a version to a .NET Core assembly via the .csproj files based on the bui
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** Injectversion
     - **Description:** If True no regex processing will be done to the build number. The build number must format must match the requirements of the 'Version Format for JSON File'
     - **Type:** boolean 
@@ -334,7 +334,7 @@ Applies a version to a .NET Core assembly via the .csproj files based on the bui
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -374,7 +374,7 @@ Applies a version to a named field in a JSON File
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** useBuildNumberDirectly
     - **Description:** Use the version number parameter without any further processing
     - **Type:** boolean 
@@ -400,7 +400,7 @@ Applies a version to a named field in a JSON File
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** version
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -438,7 +438,7 @@ Applies a version to a Nuspec manifest based on the build number. Based on Micro
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
     - **Type:** boolean 
@@ -449,7 +449,7 @@ Applies a version to a Nuspec manifest based on the build number. Based on Micro
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -481,7 +481,7 @@ Applies specified version number to one or more PowerShell modules in a target f
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
     - **Type:** boolean 
@@ -492,7 +492,7 @@ Applies specified version number to one or more PowerShell modules in a target f
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -524,7 +524,7 @@ Applies a version to a SharepointAppManifest based on the build number. Based on
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
     - **Type:** boolean 
@@ -535,7 +535,7 @@ Applies a version to a SharepointAppManifest based on the build number. Based on
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** (0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])(\.(0|[1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])){3}
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -583,7 +583,7 @@ Applies a version to a VSIX manifest based on the build number. Based on Microso
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
@@ -622,7 +622,7 @@ Applies a version to a Wix manifest based on the build number. Based on Microsof
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(Build.BuildNumber)
-"#### Advanced  
+#### Advanced  
 - **Argument:** InjectVersion
     - **Description:** If True no regex processing will be done to the build number.
     - **Type:** boolean 
@@ -638,7 +638,7 @@ Applies a version to a Wix manifest based on the build number. Based on Microsof
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** MajorVersion,MinorVersion,BuildNumber,Revision,FullVersion
-"#### Output  
+#### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
     - **Type:** string 
