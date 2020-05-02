@@ -84,6 +84,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** gitHubPat
+    - **Description:** To expand commit messages stored in a private GitHub repos a PAT needs to be provided, it is not required for repo stored in Azure DevOps or public GitHub repos
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo: function () {return 'Returns foo';}};
