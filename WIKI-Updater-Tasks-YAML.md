@@ -1,11 +1,119 @@
 # WIKI Updater Tasks 
 The 'WIKI Updater Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## WikiUpdaterTask 
-A tools to update or create a WIKI based in a Git repo  
+## WikiFolderUpdaterTask 
+A tools to update or create a set of files in a folder in WIKI based in a Git repo  
 ### YAML snippet 
 ``````
-# Git based WIKI Updater from Black Marble
-# Description - A tools to update or create a WIKI based in a Git repo 
+# Git based WIKI Folder Updater from Black Marble
+# Description - A tools to update or create a set of files in a folder in WIKI based in a Git repo 
+- task: WikiFolderUpdaterTask
+  inputs: 
+     # Required arguments
+     repo: 
+     targetFolder: 
+     replaceFile: True
+     appendToFile: True
+     sourceFolder: ${build.sourcesdirectory)
+     Filter: **/*.md
+     message: 
+     gitname: 
+     gitemail: 
+     localpath: $(System.DefaultWorkingDirectory)\repo
+``````
+### Arguments 
+- **Argument:** repo
+    - **Description:** The repo URL to clone e.g dev.azure.com/richardfennell/Git%20project/_git/Git-project.wiki. See documentation for more details https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** branch
+    - **Description:** The name of the pre-existing branch to checkout prior to committing the change, defaults to empty, so no checkout is done and commits are done to the default 'master' branch
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** targetFolder
+    - **Description:** The name of the folder that the files will be uploaded to
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** replaceFile
+    - **Description:** Replace the file in the WIKI
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
+- **Argument:** appendToFile
+    - **Description:** Append to end of file in the WIKI if not replacing file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
+- **Argument:** sourceFolder
+    - **Description:** The source folder to copy from $(build.sourcesdirectory) 
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** ${build.sourcesdirectory)
+- **Argument:** Filter
+    - **Description:** A wildcard expression for the files to upload e.g. **/*.md
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** **/*.md
+- **Argument:** message
+    - **Description:** The commit message
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** tagRepo
+    - **Description:** If true a tag will be committed to the repo
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** tag
+    - **Description:** Tag text to commit to repo
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** gitname
+    - **Description:** The Git attributes name
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** gitemail
+    - **Description:** The Git attributes email
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** 
+#### Authentication  
+- **Argument:** useAgentToken
+    - **Description:** If true use the built in agent OAUTH token. OAUTH script access must be enabled for the agent
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** user
+    - **Description:** The username for authentication
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** password
+    - **Description:** The password/PAT for authentication (recommended stored as secret variable)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+#### Advanced  
+- **Argument:** localpath
+    - **Description:** Path to clone into
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
+- **Argument:** injectExtraHeader
+    - **Description:** If set to true, credentials are passed as a header value. If false, the default, they are passed in te URL. To address #613 which is seen on some on-prem instances
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+## WikiUpdaterTask 
+A tools to update or create a file in a WIKI based in a Git repo  
+### YAML snippet 
+``````
+# Git based WIKI Single File Updater from Black Marble
+# Description - A tools to update or create a file in a WIKI based in a Git repo 
 - task: WikiUpdaterTask
   inputs: 
      # Required arguments
