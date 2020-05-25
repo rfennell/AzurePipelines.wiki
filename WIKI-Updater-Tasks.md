@@ -31,7 +31,7 @@ Both tasks can be used a build or release
 
 #### Required Parameters (Single File Task)
 - DataIsFile - If true will upload a file, if false the upload is the content provided as a string
-- Contents - If DataIsFile is false, this text to saved in the file set in the 'filename' parameter, can be the output from another task passed as pipeline variable
+- Contents - If DataIsFile is false, this text to saved in the file set in the 'filename' parameter, can be the output from another task passed as pipeline variable. Use `n to add trailing new lines.
 - SourceFile - If DataIsFile is true, this is the filename to upload, will be renamed to the value of the 'filename' parameter
 
 #### Required Parameters (Multi File Task)
