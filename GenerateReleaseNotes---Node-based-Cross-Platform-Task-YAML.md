@@ -16,6 +16,8 @@ Generates a release notes file in a format of your choice from the build or rele
      delimiter: :
      fieldEquality: =
      anyFieldContent: *
+     replaceFile: True
+     appendToFile: True
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -38,6 +40,16 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** multiLine 
     - **Required:** true
     - **Default (if defined):** 
+- **Argument:** replaceFile
+    - **Description:** Replace the output file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
+- **Argument:** appendToFile
+    - **Description:** Append to end of file in the output file if not replacing file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
 #### Advanced  
 - **Argument:** emptySetText
     - **Description:** This is the text that will be placed in the generated release notes if there are no work items or changesets/commits.
