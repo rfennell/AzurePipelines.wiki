@@ -18,6 +18,7 @@ Generates a release notes file in a format of your choice from the build or rele
      anyFieldContent: *
      replaceFile: True
      appendToFile: True
+     getParentsAndChildren: False
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -107,6 +108,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** multiLine 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** getParentsAndChildren
+    - **Description:** Find the parents and child workitems for any workitems associated with a build
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
 #### Outputs  
 - **Argument:** outputVariableName
     - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
