@@ -16,6 +16,8 @@ Generates a release notes file in a format of your choice from the build or rele
      delimiter: :
      fieldEquality: =
      anyFieldContent: *
+     dumpPayloadToConsole: false
+     dumpPayloadToFile: false
      replaceFile: True
      appendToFile: True
      getParentsAndChildren: False
@@ -73,7 +75,7 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Required:** true
     - **Default (if defined):** *
 - **Argument:** overrideStageName
-    - **Description:** If set uses this stage name to find the last succesful deployment, as opposed to the currently active stage (Release usage only)
+    - **Description:** If set uses this stage name to find the last successful deployment, as opposed to the currently active stage (Release usage only)
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
@@ -102,6 +104,21 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** dumpPayloadToConsole
+    - **Description:** If true the data objects passed to the file generator is dumped to the log
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** false
+- **Argument:** dumpPayloadToFile
+    - **Description:** If true the data objects passed to the file generator is dumped to a JSON file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** false
+- **Argument:** dumpPayloadFileName
+    - **Description:** The filename to dump the data objects passed to the file generator
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** $(Build.ArtifactStagingDirectory)\payload.json
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo: function () {return 'Returns foo';}};
