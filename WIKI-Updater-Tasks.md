@@ -12,6 +12,9 @@ The WIKI Updater task that allows a set of files to be specified, using a wildca
 
 This can be used with both Azure DevOps and GitHub hosted WIKIs
 
+### Prerequisites
+
+If tasks are going to be executed on self-hosted agent on Windows check if path to the Git executable is registered in Environment Path variable (For example `C:\agent\externals\git\cmd`)
 
 ### Usage
 
