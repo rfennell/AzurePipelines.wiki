@@ -6,7 +6,7 @@ Run Pester tests by either installing the latest version of Pester at run time (
 ```
 # Pester Test Runner from Black Marble
 # Description - Run Pester tests by either installing the latest version of Pester at run time (if possible) or using the version shipped with the task (4.3.1)
-- task: Pester
+- task: richardfennellBM.BM-VSTS-PesterRunner-Task.Pester-Task.Pester@8
   inputs: 
      # Required arguments
      scriptFolder: $(System.DefaultWorkingDirectory)\*
