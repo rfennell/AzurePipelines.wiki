@@ -136,3 +136,116 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+## XplatGenerateReleaseNotes 
+Generates a release notes file in a format of your choice from the build or release history 
+### YAML snippet 
+``````
+# Generate Release Notes (Crossplatform)
+# Description - Generates a release notes file in a format of your choice from the build or release history
+- task: XplatGenerateReleaseNotes
+  inputs: 
+     # Required arguments
+     outputfile: 
+     templateLocation: File
+     templatefile: 
+     inlinetemplate: 
+     dumpPayloadToConsole: false
+     dumpPayloadToFile: false
+     replaceFile: True
+     appendToFile: True
+     getParentsAndChildren: False
+``````
+### Arguments 
+- **Argument:** outputfile
+    - **Description:** The name of the Markdown file to export e.g. $(Build.ArtifactStagingDirectory)\releasenotes.md if within a build workflow 
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** templateLocation
+    - **Description:** Select the template file source, file in source control or in line.
+    - **Type:** pickList 
+    - **Required:** true
+    - **Default (if defined):** File
+- **Argument:** templatefile
+    - **Description:** The name of the Markdown template.
+    - **Type:** filePath 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** inlinetemplate
+    - **Description:** The Markdown template.
+    - **Type:** multiLine 
+    - **Required:** true
+    - **Default (if defined):** 
+- **Argument:** replaceFile
+    - **Description:** Replace the output file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
+- **Argument:** appendToFile
+    - **Description:** Append to end of file in the output file if not replacing file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** True
+#### Advanced  
+- **Argument:** overrideStageName
+    - **Description:** If set uses this stage name to find the last successful deployment, as opposed to the currently active stage (Release usage only)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** stopOnRedeploy
+    - **Description:** Do not generate release notes of a re-deploy. If this is set, and a re-deploy occurs the task will succeeds with a warning
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** sortWi
+    - **Description:** If true will sort work items by type, if false then it will leave the work items in default order
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** showOnlyPrimary
+    - **Description:** If true only show WI/CS associated with primary release artifact
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** searchCrossProjectForPRs
+    - **Description:** If true will try to match commits to Azure DevOps PR cross project within the organisation, if false only searches the Team Project
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** gitHubPat
+    - **Description:** To expand commit messages stored in a private GitHub repos a PAT needs to be provided, it is not required for repo stored in Azure DevOps or public GitHub repos
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** dumpPayloadToConsole
+    - **Description:** If true the data objects passed to the file generator is dumped to the log
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** false
+- **Argument:** dumpPayloadToFile
+    - **Description:** If true the data objects passed to the file generator is dumped to a JSON file
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** false
+- **Argument:** dumpPayloadFileName
+    - **Description:** The filename to dump the data objects passed to the file generator
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** $(Build.ArtifactStagingDirectory)\payload.json
+- **Argument:** getParentsAndChildren
+    - **Description:** Find the parents and child workitems for any workitems associated with a build
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
+#### Handlebars  
+- **Argument:** customHandlebarsExtensionCode
+    - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo: function () {return 'Returns foo';}};
+    - **Type:** multiLine 
+    - **Required:** false
+    - **Default (if defined):** 
+#### Outputs  
+- **Argument:** outputVariableName
+    - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
