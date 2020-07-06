@@ -176,6 +176,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** multiLine 
     - **Required:** true
     - **Default (if defined):** 
+- **Argument:** checkStage
+    - **Description:** If true a comparison is made against the last build that was successful to the current stage, or overrideStageName if specified (Build Only, for this to work the stage name must be unique in the pipeline)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** false
 - **Argument:** replaceFile
     - **Description:** Replace the output file
     - **Type:** boolean 
@@ -188,7 +193,7 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Default (if defined):** True
 #### Advanced  
 - **Argument:** overrideStageName
-    - **Description:** If set uses this stage name to find the last successful deployment, as opposed to the currently active stage (Release usage only)
+    - **Description:** If set uses this stage name to find the last successful deployment, as opposed to the currently active stage
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
