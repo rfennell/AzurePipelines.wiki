@@ -244,7 +244,7 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Default (if defined):** False
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
-    - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo: function () {return 'Returns foo';}};
+    - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
     - **Type:** multiLine 
     - **Required:** false
     - **Default (if defined):** 
