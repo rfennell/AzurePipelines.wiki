@@ -248,6 +248,16 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** multiLine 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** customHandlebarsExtensionFile
+    - **Description:** The filename (without extension) for any custom Handlebars extension written
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** customHandlebarsExtension
+- **Argument:** customHandlebarsExtensionFolder
+    - **Description:** The folder to save custom Handlebars extension file. If empty defaults to customHandlebarsExtensionFolder the agents temp folder '${process.env.AGENT_WORKFOLDER}/_temp'
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 #### Outputs  
 - **Argument:** outputVariableName
     - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
