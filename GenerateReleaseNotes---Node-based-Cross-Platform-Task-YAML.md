@@ -222,6 +222,16 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** bitbucketUser
+    - **Description:** To expand commit messages stored in a private Bitbucket repos a user and app secret need to be provided, it is not required for repo stored in Azure DevOps or public Bitbucket repos
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** bitbucketSecret
+    - **Description:** To expand commit messages stored in a private Bitbucket repos a user and app secret need to be provided, it is not required for repo stored in Azure DevOps or public Bitbucket repos
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** dumpPayloadToConsole
     - **Description:** If true the data objects passed to the file generator is dumped to the log
     - **Type:** boolean 
