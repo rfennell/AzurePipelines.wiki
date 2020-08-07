@@ -181,6 +181,7 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
 ``````
 # Version .NET Assemblies
 # Description - Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+# If you receive an ambiguity error, use the fully qualified task name: richardfennellBM.BM-VSTS-Versioning-Task.Version-Assemblies-Task.VersionAssemblies
 - task: VersionAssemblies
   inputs: 
      # Required arguments
