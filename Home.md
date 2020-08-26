@@ -13,6 +13,7 @@
 - [GenerateReleaseNotes V3 task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) - [YAML V3 Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task-YAML)
 - [GenerateReleaseNotes V2 task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes-V2--Node-based-Cross-Platform-Task) - [YAML V2 Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes-V2--Node-based-Cross-Platform-Task-YAML)
 - [Versions assemblies and packages tasks](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Version-Assemblies-and-Packages-Tasks-YAML)
+- [WIKI PDF Exporter tasks](https://github.com/rfennell/AzurePipelines/wiki/WIKI-PdfExport-Task) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/WIKI-PdfExport-Task-YAML)
 - [WIKI Updater tasks](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/WIKI-Updater-Tasks-YAML)
 - [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAML-Documentation-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAML-Documentation-Tasks-YAML)
 
