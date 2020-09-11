@@ -37,7 +37,7 @@ Generates a release notes file in a format of your choice for Azure DevOps Pipel
     - **Type:** multiLine 
     - **Required:** true
     - **Default (if defined):** 
-"#### Advanced  
+#### Advanced  
 - **Argument:** usedefaultcreds
     - **Description:** If true will use the credentials of the running agent as opposed to access token provided by build service.
     - **Type:** boolean 
@@ -103,7 +103,12 @@ Generates a release notes file in a format of your choice for Azure DevOps Pipel
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
-"#### Outputs  
+- **Argument:** buildTags
+    - **Description:** A comma-separated list of build tags.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+#### Outputs  
 - **Argument:** outputVariableName
     - **Description:** The name of the variable that the markdown output should be assigned to for use later in your workflow.
     - **Type:** string 
