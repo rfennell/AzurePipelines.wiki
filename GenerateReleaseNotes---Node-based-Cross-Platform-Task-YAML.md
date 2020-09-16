@@ -154,6 +154,7 @@ Generates a release notes file in a format of your choice from the build or rele
      replaceFile: True
      appendToFile: True
      getParentsAndChildren: False
+     getAllParents: False
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -249,6 +250,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Default (if defined):** $(Build.ArtifactStagingDirectory)\payload.json
 - **Argument:** getParentsAndChildren
     - **Description:** Find the parents and child workitems for any workitems associated with a build
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
+- **Argument:** getAllParents
+    - **Description:** Find the parents all workitems associated with a build, recursing back to workitem with no parents e.g. up to Epics
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** False
