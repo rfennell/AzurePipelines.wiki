@@ -71,3 +71,8 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** overrideExePath
+    - **Description:** An optional path to a previously download copy of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport). If not set the task will download the current release of this tool e.g 'c:\myfolder\azuredevops-export-wiki.exe'
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
