@@ -227,7 +227,12 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** retries
-    - **Description:** The number of times to retry if a push fails. After a failed push a pull is run prior to the next attempt
+    - **Description:** The number of times to retry if a push fails. After a failed push a pull is run prior to the next attempt, default of 5
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 5
+- **Argument:** trimLeadingSpecialChar
+    - **Description:** The appending or prepending files prior to uploading a leading special character gets added to the file. Setting this flag to true removes this first character.
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
