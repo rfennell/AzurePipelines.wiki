@@ -268,6 +268,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** overrideBuildReleaseId
+    - **Description:** For releases or multi-stage YAML a means to set the 'last good release' to compare against. This is release/build is not found then the task will exit with an errorFor releases or multi-stage YAML a means to set the 'last good release' to compare against. If this release/build is not found then the task will exit with an error
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
