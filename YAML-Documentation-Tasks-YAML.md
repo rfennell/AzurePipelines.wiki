@@ -1,12 +1,12 @@
 # YAML Documentation Generator 
 The 'YAML Documentation Generator' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## GenerateYAMLTask 
+## GenerateYAMLTask V1
 Generate YAML documentation for the Azure DevOps Extension 
 ### YAML snippet 
 ``````
 # Generate YAML Documentation
 # Description - Generate YAML documentation for the Azure DevOps Extension
-- task: GenerateYAMLTask
+- task: GenerateYAMLTask@1
   inputs: 
      # Required arguments
      inDir: $(System.DefaultWorkingDirectory)
