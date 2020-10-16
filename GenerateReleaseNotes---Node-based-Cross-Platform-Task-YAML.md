@@ -1,12 +1,12 @@
 # Generate Release Notes (Crossplatform) 
 The 'Generate Release Notes (Crossplatform)' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## XplatGenerateReleaseNotes 
+## XplatGenerateReleaseNotes V2
 Generates a release notes file in a format of your choice from the build or release history 
 ### YAML snippet 
 ``````
 # Generate Release Notes (Crossplatform)
 # Description - Generates a release notes file in a format of your choice from the build or release history
-- task: XplatGenerateReleaseNotes
+- task: XplatGenerateReleaseNotes@2
   inputs: 
      # Required arguments
      outputfile: 
@@ -136,13 +136,13 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
-## XplatGenerateReleaseNotes 
+## XplatGenerateReleaseNotes V3
 Generates a release notes file in a format of your choice from the build or release history 
 ### YAML snippet 
 ``````
 # Generate Release Notes (Crossplatform)
 # Description - Generates a release notes file in a format of your choice from the build or release history
-- task: XplatGenerateReleaseNotes
+- task: XplatGenerateReleaseNotes@3
   inputs: 
      # Required arguments
      outputfile: 
