@@ -1,12 +1,12 @@
 # Build Updating Tasks 
 The 'Build Updating Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## BuildRetensionTask 
+## BuildRetensionTask V2
 Set Retension on a Build 
 ### YAML snippet 
 ``````
 # Set Retension on a Build
 # Description - Set Retension on a Build
-- task: BuildRetensionTask
+- task: BuildRetensionTask@2
   inputs: 
      # Required arguments
      mode: Prime
@@ -39,13 +39,13 @@ Set Retension on a Build
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** False
-## BuildVariableTask 
+## BuildVariableTask V2
 Set variable on a build defintion 
 ### YAML snippet 
 ``````
 # Set variable on a build defintion
 # Description - Set variable on a build defintion
-- task: BuildVariableTask
+- task: BuildVariableTask@2
   inputs: 
      # Required arguments
      buildmode: Prime
@@ -91,13 +91,13 @@ Set variable on a build defintion
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** False
-## GetBuildDefinitionVariableValueTask 
+## GetBuildDefinitionVariableValueTask V2
 Get the current value of a specified build defintion variable. 
 ### YAML snippet 
 ``````
 # Get Build Definition Variable
 # Description - Get the current value of a specified build defintion variable.
-- task: GetBuildDefinitionVariableValueTask
+- task: GetBuildDefinitionVariableValueTask@2
   inputs: 
      # Required arguments
      builddefinitionname: 
