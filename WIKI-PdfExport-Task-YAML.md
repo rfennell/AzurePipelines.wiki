@@ -1,12 +1,12 @@
 # WIKI PDF Export Tasks 
 The 'WIKI PDF Export Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## WikiPdfExportTask 
+## WikiPdfExportTask V1
 A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) 
 ### YAML snippet 
 ``````
 # A wrapper for the AzureDevOps.WikiPDFExport
 # Description - A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport)
-- task: WikiPdfExportTask
+- task: WikiPdfExportTask@1
   inputs: 
      # Required arguments
      repo: 
