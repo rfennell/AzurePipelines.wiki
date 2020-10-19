@@ -22,7 +22,7 @@
 
 
 #### Deprecated
-- [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML) -  has replaced by the [extension from the Pester organisation](https://marketplace.visualstudio.com/items?itemName=Pester.PesterRunner)
+- [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML) -  has been replaced by the [official extension from the Pester organisation](https://marketplace.visualstudio.com/items?itemName=Pester.PesterRunner)
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML) - deprecated as [StyleCop is not longer being update](https://github.com/StyleCop/StyleCop)
-- [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML) -  has replaced by the [extension from the Typemock](https://marketplace.visualstudio.com/items?itemName=Typemock.Typemock-Tasks)
+- [Typemock task](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Typemock-Task-YAML) -  has been replaced by the [official extension from Typemock](https://marketplace.visualstudio.com/items?itemName=Typemock.Typemock-Tasks)
 
