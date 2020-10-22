@@ -158,7 +158,7 @@ Generates a release notes file in a format of your choice from the build or rele
 ``````
 ### Arguments 
 - **Argument:** outputfile
-    - **Description:** The name of the Markdown file to export e.g. $(Build.ArtifactStagingDirectory)\releasenotes.md if within a build workflow 
+    - **Description:** The name of the Markdown file to export e.g. $(Build.ArtifactStagingDirectory)/releasenotes.md if within a build workflow 
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** 
@@ -247,7 +247,7 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Description:** The filename to dump the data objects passed to the file generator
     - **Type:** string 
     - **Required:** false
-    - **Default (if defined):** $(Build.ArtifactStagingDirectory)\payload.json
+    - **Default (if defined):** $(Build.ArtifactStagingDirectory)/payload.json
 - **Argument:** getParentsAndChildren
     - **Description:** Find the parents and child workitems for any workitems associated with a build
     - **Type:** boolean 
