@@ -1,12 +1,12 @@
 # Manifest Versioning Build Tasks 
 The 'Manifest Versioning Build Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## VersionAndroidManifest 
+## VersionAndroidManifest V2
 Applies a version to an Android Manifest via the versionCode property based on the build number. 
 ### YAML snippet 
 ``````
 # Version Android Manifest
 # Description - Applies a version to an Android Manifest via the versionCode property based on the build number.
-- task: VersionAndroidManifest
+- task: VersionAndroidManifest@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -72,13 +72,13 @@ Applies a version to an Android Manifest via the versionCode property based on t
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionAngularFile 
+## VersionAngularFile V2
 Applies a version to a named field in a Angular Environment.TS 
 ### YAML snippet 
 ``````
 # Version Angular Environment.TS File
 # Description - Applies a version to a named field in a Angular Environment.TS
-- task: VersionAngularFile
+- task: VersionAngularFile@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -132,13 +132,13 @@ Applies a version to a named field in a Angular Environment.TS
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionAPPX 
+## VersionAPPX V2
 Applies a version to a APPX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version APPX manifest
 # Description - Applies a version to a APPX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-- task: VersionAPPX
+- task: VersionAPPX@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -175,14 +175,13 @@ Applies a version to a APPX manifest based on the build number. Based on Microso
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionAssemblies 
+## VersionAssemblies V2
 Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version .NET Assemblies
 # Description - Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-# If you receive an ambiguity error, use the fully qualified task name: richardfennellBM.BM-VSTS-Versioning-Task.Version-Assemblies-Task.VersionAssemblies
-- task: VersionAssemblies
+- task: VersionAssemblies@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -229,13 +228,13 @@ Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based 
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionDacpac 
+## VersionDacpac V2
 Applies specified version number to all dacpac files in target folder 
 ### YAML snippet 
 ``````
 # Version DacPacs
 # Description - Applies specified version number to all dacpac files in target folder
-- task: VersionDacpac
+- task: VersionDacpac@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -277,13 +276,13 @@ Applies specified version number to all dacpac files in target folder
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionDotNetCoreAssemblies 
+## VersionDotNetCoreAssemblies V2
 Applies a version to a .NET Core assembly via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version .NET Core Assemblies
 # Description - Applies a version to a .NET Core assembly via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-- task: VersionDotNetCoreAssemblies
+- task: VersionDotNetCoreAssemblies@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -341,13 +340,13 @@ Applies a version to a .NET Core assembly via the .csproj files based on the bui
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionJSONFile 
+## VersionJSONFile V2
 Applies a version to a named field in a JSON File 
 ### YAML snippet 
 ``````
 # Version JSON File
 # Description - Applies a version to a named field in a JSON File
-- task: VersionJSONFile
+- task: VersionJSONFile@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -407,13 +406,13 @@ Applies a version to a named field in a JSON File
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionNuspec 
+## VersionNuspec V2
 Applies a version to a Nuspec manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version Nuspec package
 # Description - Applies a version to a Nuspec manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-- task: VersionNuspec
+- task: VersionNuspec@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -456,13 +455,13 @@ Applies a version to a Nuspec manifest based on the build number. Based on Micro
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionPowerShellModule 
+## VersionPowerShellModule V2
 Applies specified version number to one or more PowerShell modules in a target folder. 
 ### YAML snippet 
 ``````
 # Version PowerShell Module
 # Description - Applies specified version number to one or more PowerShell modules in a target folder.
-- task: VersionPowerShellModule
+- task: VersionPowerShellModule@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -499,13 +498,13 @@ Applies specified version number to one or more PowerShell modules in a target f
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionSharepointAppManifest 
+## VersionSharepointAppManifest V2
 Applies a version to a SharepointAppManifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version Sharepoint App Manifest
 # Description - Applies a version to a SharepointAppManifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-- task: VersionSharepointAppManifest
+- task: VersionSharepointAppManifest@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -542,13 +541,13 @@ Applies a version to a SharepointAppManifest based on the build number. Based on
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionVSIX 
+## VersionVSIX V2
 Applies a version to a VSIX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version VSIX package
 # Description - Applies a version to a VSIX manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-- task: VersionVSIX
+- task: VersionVSIX@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
@@ -590,13 +589,13 @@ Applies a version to a VSIX manifest based on the build number. Based on Microso
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
-## VersionWix 
+## VersionWix V2
 Applies a version to a Wix manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
 # Version Wix manifest
 # Description - Applies a version to a Wix manifest based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
-- task: VersionWix
+- task: VersionWix@2
   inputs: 
      # Required arguments
      Path: $(Build.SourcesDirectory)
