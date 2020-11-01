@@ -155,6 +155,7 @@ Generates a release notes file in a format of your choice from the build or rele
      appendToFile: True
      getParentsAndChildren: False
      getAllParents: False
+     getIndirectPullRequests: False
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -273,6 +274,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** getIndirectPullRequests
+    - **Description:** If enabled an attempt will be made to populate a list of indirectly associated PRs i.e PR that are associated with a PR's associated commits
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
