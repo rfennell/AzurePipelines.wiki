@@ -280,12 +280,12 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Required:** true
     - **Default (if defined):** False
 - **Argument:** maxRetries
-    - **Description:** The number of time to retry any REST API calls that timeout, defaults to 3
+    - **Description:** The number of time to retry any REST API calls that timeout. Set to zero for no retries, defaults to 20
     - **Type:** string 
     - **Required:** false
-    - **Default (if defined):** 3
+    - **Default (if defined):** 20
 - **Argument:** pauseTime
-    - **Description:** Interval to wait before attempting a retry of failed API calls, in milliseconds, defaults to 5000
+    - **Description:** No longer used, but left in to avoid breaking YAML builds
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 5000
