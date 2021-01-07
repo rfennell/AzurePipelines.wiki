@@ -35,10 +35,15 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Required:** false
     - **Default (if defined):** 
 - **Argument:** localpath
-    - **Description:** The path to the root of the cloned the repo if exporting the whole repo, a folder within the repo to export part of the repo or finally the folder containing a single file to export. For this final option the filename must be specified below
+    - **Description:** The path to clone the repo into
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
+- **Argument:** rootExportPath
+    - **Description:** The path to the root of the cloned the repo if exporting the whole repo, a folder within the repo to export part of the repo or finally the folder containing a single file to export. For this final option the filename must be specified below
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** outputFile
     - **Description:** The output PDF file
     - **Type:** string 
