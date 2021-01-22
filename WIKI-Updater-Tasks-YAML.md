@@ -113,12 +113,6 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 5
-- **Argument:** fixLineFeeds
-    - **Description:** If set to true, 
- are swapped to \r\n as this is required for most WIKIs. If false no replacement is made, this should be used for non-text based files e.g. images or PDFs. Only used when replacing the target file
-    - **Type:** boolean 
-    - **Required:** false
-    - **Default (if defined):** True
 ## WikiUpdaterTask V1
 A tools to update or create a file in a WIKI based in a Git repo  
 ### YAML snippet 
