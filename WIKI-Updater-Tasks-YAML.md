@@ -242,3 +242,8 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** True
+- **Argument:** fixSpaces
+    - **Description:** If set to true, and space in the target filename are replaced by -
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** Dalse
