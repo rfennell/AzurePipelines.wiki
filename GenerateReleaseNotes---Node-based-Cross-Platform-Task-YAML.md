@@ -156,6 +156,7 @@ Generates a release notes file in a format of your choice from the build or rele
      getParentsAndChildren: False
      getAllParents: False
      getIndirectPullRequests: False
+     stopOnError: False
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -289,6 +290,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 5000
+- **Argument:** stopOnError
+    - **Description:** If enabled will stop the pipeline if there is a Handlebars template error, if false the task will log the error but continue
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
