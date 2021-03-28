@@ -246,4 +246,9 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Description:** If set to true, and space in the target filename are replaced by -
     - **Type:** boolean 
     - **Required:** false
-    - **Default (if defined):** Dalse
+    - **Default (if defined):** False
+- **Argument:** insertLinefeed
+    - **Description:** If set to true, when appending or prepending content a newline is inserted between the old and new content
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
