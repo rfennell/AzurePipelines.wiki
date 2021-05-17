@@ -253,12 +253,12 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** updateOrderFile
-    - **Description:** If set to true, when appending or prepending a entry in the Azure DevOps WIKI .order file
+    - **Description:** If set to true, an new line for the uploaded file will be appending, or prepending, in the Azure DevOps WIKI .order file in the root of the repo. If the file does not exist it will be created
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** prependEntryToOrderFile
-    - **Description:** If updateOrderFile is set to true, this parameter control whether the entry is appended (when this is set to false) or prepending (when this is set to true)
+    - **Description:** If updateOrderFile is set to true, this parameter control whether the new entry is appended (when this is set to false) or prepending (when this is set to true)
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
