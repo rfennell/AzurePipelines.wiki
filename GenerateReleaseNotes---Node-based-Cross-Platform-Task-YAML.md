@@ -70,6 +70,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** sortCS
+    - **Description:** If true will Changeset/Commits by data, if false then it will leave them in the API default order
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
 - **Argument:** sortWi
     - **Description:** If true will sort work items by type, if false then it will leave the work items in default order
     - **Type:** boolean 
