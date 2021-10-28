@@ -22,6 +22,7 @@ Generates a release notes file in a format of your choice from the build or rele
      getIndirectPullRequests: False
      stopOnError: False
      considerPartiallySuccessfulReleases: False
+     checkForManuallyLinkedWI: False
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -167,6 +168,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Default (if defined):** False
 - **Argument:** considerPartiallySuccessfulReleases
     - **Description:** If enabled both successful and partial successful release will be considered when looking for historic releases
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
+- **Argument:** checkForManuallyLinkedWI
+    - **Description:** By default WI associated manually with a build/release will not appear in release notes. If this parameter is true they will be added.
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** False
