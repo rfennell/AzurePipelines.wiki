@@ -176,6 +176,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** False
+- **Argument:** wiqlWhereClause
+    - **Description:** A where clause to get a get a list of work items using a WIQL Query e.g. `[System.TeamProject] = 'Project Name' and [System.WorkItemType] = 'Product Backlog Item'`. Note you cannot use the all the @ parameter such as `@project`, `@currentIteration` or `@Me`, but `@Today` works.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
