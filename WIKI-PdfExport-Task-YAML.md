@@ -1,12 +1,12 @@
 # WIKI PDF Export Tasks 
 The 'WIKI PDF Export Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## WikiPdfExportTask V1
+## WikiPdfExportTask V2
 A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) 
 ### YAML snippet 
 ``````
 # A wrapper for the AzureDevOps.WikiPDFExport
 # Description - A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport)
-- task: WikiPdfExportTask@1
+- task: WikiPdfExportTask@2
   inputs: 
      # Required arguments
      repo: 
@@ -77,7 +77,12 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** overrideExePath
-    - **Description:** An optional path to a previously download copy of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport). If not set the task will download the current release of this tool e.g 'c:\myfolder\azuredevops-export-wiki.exe'
+    - **Description:** An optional path to a previously download copy of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) EXE (Windows) or DLL (Linux/Windows). If not set the task will download the current release of this tool e.g 'c:\myfolder\azuredevops-export-wiki.exe'
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** usePreRelease
+    - **Description:** If set to true pre-release version of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) tool will be used
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
