@@ -340,6 +340,73 @@ Applies a version to a .NET Core assembly via the .csproj files based on the bui
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** OutputedVersion
+## VersionIOSPlistManifest V2
+Applies a version to an iOS Plist Manifest via the CFBundleShortVersionString and CFBundleVersion property based on the build number. 
+### YAML snippet 
+``````
+# Version iOS Plist Manifest
+# Description - Applies a version to an iOS Plist Manifest via the CFBundleShortVersionString and CFBundleVersion property based on the build number.
+- task: VersionIOSPlistManifest@2
+  inputs: 
+     # Required arguments
+     Path: $(Build.SourcesDirectory)
+     VersionNumber: $(Build.BuildNumber)
+     VersionNameFormat: {1}.{2}
+     Injectversion: false
+     CFBundleVersionFormat: {1}.{2}
+     CFBundleShortVersionStringFormat: {1}.{2}
+     VersionRegex: \d+\.\d+\.\d+
+     FilenamePattern: info.plist
+     OutputVersion: OutputedVersion
+``````
+### Arguments 
+- **Argument:** Path
+    - **Description:** Source folder for manifest files, can be root as it will find all files recursively
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** $(Build.SourcesDirectory)
+- **Argument:** VersionNumber
+    - **Description:** Version number to apply to files, can be extracted from the build name 'Build HelloWorld_00.00.00000' format
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** $(Build.BuildNumber)
+- **Argument:** VersionNameFormat
+    - **Description:** Format of version number to apply as Version Name. Assumes starting from the beginning of the version number.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** {1}.{2}
+- **Argument:** Injectversion
+    - **Description:** If True use the injected version without formatting as directly entered for both CFBundleShortVersionString and CFBundleVersion
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** false
+- **Argument:** CFBundleVersionFormat
+    - **Description:** This is the part(s) of the version number to use for the CFBundleVersion.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** {1}.{2}
+- **Argument:** CFBundleShortVersionStringFormat
+    - **Description:** This is the part(s) of the version number to use for the CFBundleShortVersionString
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** {1}.{2}
+#### Advanced  
+- **Argument:** VersionRegex
+    - **Description:** Regular expression filter to get build number from the build name.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** \d+\.\d+\.\d+
+- **Argument:** FilenamePattern
+    - **Description:** The filename pattern to update.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** info.plist
+#### Output  
+- **Argument:** OutputVersion
+    - **Description:** The actual version number extracted and used from the build number.
+    - **Type:** string 
+    - **Required:** true
+    - **Default (if defined):** OutputedVersion
 ## VersionJSONFile V2
 Applies a version to a named field in a JSON File 
 ### YAML snippet 
