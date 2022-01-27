@@ -81,6 +81,11 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** downloadPath
+    - **Description:** The path the tool will be downloaded to
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** $(Agent.TempDirectory)
 - **Argument:** usePreRelease
     - **Description:** If set to true pre-release version of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) tool will be used
     - **Type:** boolean 
