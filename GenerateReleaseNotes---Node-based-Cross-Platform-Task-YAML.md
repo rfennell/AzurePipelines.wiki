@@ -181,6 +181,16 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** getPRDetails
+    - **Description:** If true all PRs in the project, or organisation, will be scanned for associations. There is an option to disable this feature as this scan is slow and not always required (Default true)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** true
+- **Argument:** getTestedBy
+    - **Description:** If true any Test Case WIs linked to associated WIs by a 'Tested By' relation will be added to the 'testedByWorkItems' array (Default true)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** true
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
