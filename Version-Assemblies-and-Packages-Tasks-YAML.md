@@ -390,7 +390,6 @@ Applies a version to an iOS Plist Manifest via the CFBundleShortVersionString an
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** {1}.{2}
-#### Advanced  
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter to get build number from the build name.
     - **Type:** string 
@@ -401,6 +400,7 @@ Applies a version to an iOS Plist Manifest via the CFBundleShortVersionString an
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** info.plist
+#### Advanced  
 #### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
