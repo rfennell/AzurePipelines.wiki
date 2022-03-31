@@ -256,7 +256,7 @@ Applies specified version number to all dacpac files in target folder
     - **Default (if defined):** $(Build.BuildNumber)
 #### Advanced  
 - **Argument:** ToolPath
-    - **Description:** The path to the folder containing the files Microsoft.SqlServer.Dac.dll and Microsoft.SqlServer.Dac.Extensions.dll if not in default location
+    - **Description:** The path to the folder containing the files Microsoft.SqlServer.Dac.dll and Microsoft.SqlServer.Dac.Extensions.dll. This path will be used in precedence to paths found using the automatic scan path
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
@@ -270,6 +270,16 @@ Applies specified version number to all dacpac files in target folder
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** \d+\.\d+\.\d+\.\d+
+- **Argument:** VSVersion
+    - **Description:** A filter for the Visual Studio version to scan for the SQL DAC SDK e.g 2017, 2015, 2022. if not set will scan for all versions and the newest used.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** SDKVersion
+    - **Description:** A filter for the SQL DAC SDK e.g 130, 150. if not set will scan for all versions and the newest used.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 #### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
