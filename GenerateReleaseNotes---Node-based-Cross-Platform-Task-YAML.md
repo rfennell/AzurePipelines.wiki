@@ -23,6 +23,7 @@ Generates a release notes file in a format of your choice from the build or rele
      stopOnError: False
      considerPartiallySuccessfulReleases: False
      checkForManuallyLinkedWI: False
+     wiqlFromTarget: WorkItems
 ``````
 ### Arguments 
 - **Argument:** outputfile
@@ -181,6 +182,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** wiqlFromTarget
+    - **Description:** The FROM target for the WIQL Query.  e.g. `SELECT [System.Id] FROM workitems WHERE ...`
+    - **Type:** pickList 
+    - **Required:** true
+    - **Default (if defined):** WorkItems
 - **Argument:** getPRDetails
     - **Description:** If true all PRs in the project, or organisation, will be scanned for associations. There is an option to disable this feature as this scan is slow and not always required (Default true)
     - **Type:** boolean 
