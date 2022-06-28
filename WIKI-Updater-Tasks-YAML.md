@@ -257,6 +257,11 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** orderFilePath
+    - **Description:** The path to the folder containing the .order file to update. If empty the .order file in the root of the WIKI will be used.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** prependEntryToOrderFile
     - **Description:** If updateOrderFile is set to true, this parameter control whether the new entry is appended (when this is set to false) or prepending (when this is set to true)
     - **Type:** boolean 
