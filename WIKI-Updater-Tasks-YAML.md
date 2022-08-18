@@ -109,10 +109,10 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** sslBackend
-    - **Description:** Set the http.sslbackend option (InjectExtraHeader must be set true)
+    - **Description:** Set the http.sslbackend header option (InjectExtraHeader must be set true)
     - **Type:** string 
     - **Required:** false
-    - **Default (if defined):** False
+    - **Default (if defined):** 
 - **Argument:** retries
     - **Description:** The number of times to retry if a push fails. After a failed push a pull is run prior to the next attempt
     - **Type:** string 
@@ -232,10 +232,10 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Required:** false
     - **Default (if defined):** False
 - **Argument:** sslBackend
-    - **Description:** Set the http.sslbackend option (InjectExtraHeader must be set true)
+    - **Description:** Set the http.sslbackend header option (InjectExtraHeader must be set true)
     - **Type:** string 
     - **Required:** false
-    - **Default (if defined):** False
+    - **Default (if defined):** 
 - **Argument:** retries
     - **Description:** The number of times to retry if a push fails. After a failed push a pull is run prior to the next attempt, default of 5
     - **Type:** string 
