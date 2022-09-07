@@ -142,6 +142,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** overrideActiveBuildReleaseId
+    - **Description:** For releases or multi-stage YAML this parameter provides a means to set the ID of the 'active running release' to compare against. If the specified release/build is not found then the task will exit with an error. Default is empty/not set disabling this override behaviour
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** overrideBuildReleaseId
     - **Description:** For releases or multi-stage YAML this parameter provides a means to set the ID of the 'last good release' to compare against. If the specified release/build is not found then the task will exit with an error. Default is empty/not set disabling this override behaviour
     - **Type:** string 
@@ -198,6 +203,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Required:** false
     - **Default (if defined):** true
 #### Handlebars  
+- **Argument:** customHandlebarsExtensionCodeAsFile
+    - **Description:** A file with custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** customHandlebarsExtensionCode
     - **Description:** A custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
     - **Type:** multiLine 
