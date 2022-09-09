@@ -277,3 +277,8 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** injecttoc
+    - **Description:** If true will replace the existing [[_TOC_]] entry in an updated and pre-pended WIKI page with a new one at the top of the revised file (Default: False)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
