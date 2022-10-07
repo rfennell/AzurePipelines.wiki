@@ -344,6 +344,11 @@ Applies a version to a .NET Core assembly via the .csproj files based on the bui
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** versionFields
+    - **Description:** Default version fields to update if no specific field is specified. Defaults to Version, VersionPrefix, AssemblyVersion.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** Version, VersionPrefix, AssemblyVersion
 #### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
