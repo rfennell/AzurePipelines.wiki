@@ -13,7 +13,7 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
      targetFolder: 
      replaceFile: True
      appendToFile: True
-     sourceFolder: ${build.sourcesdirectory)
+     sourceFolder: $(build.sourcesdirectory)
      Filter: **/*.md
      message: 
      gitname: 
@@ -50,7 +50,7 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
     - **Description:** The source folder to copy from $(build.sourcesdirectory) 
     - **Type:** string 
     - **Required:** true
-    - **Default (if defined):** ${build.sourcesdirectory)
+    - **Default (if defined):** $(build.sourcesdirectory)
 - **Argument:** Filter
     - **Description:** A wildcard expression for the files to upload e.g. **/*.md
     - **Type:** string 
