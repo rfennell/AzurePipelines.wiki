@@ -1,12 +1,12 @@
 # File Utilities Build Tasks 
 The 'File Utilities Build Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## FileCopy V3
+## FileCopy V4
 Copies files between locations 
 ### YAML snippet 
 ``````
 # File Copy with filters
 # Description - Copies files between locations
-- task: FileCopy@3
+- task: FileCopy@4
   inputs: 
      # Required arguments
      sourceFolder: 
@@ -35,13 +35,13 @@ Copies files between locations
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** *
-## GetArtifactFromUncShare V3
+## GetArtifactFromUncShare V4
 Gets the contents of a remote TFS server build's drop location 
 ### YAML snippet 
 ``````
 # Get Artifact From UNC Share
 # Description - Gets the contents of a remote TFS server build's drop location
-- task: GetArtifactFromUncShare@3
+- task: GetArtifactFromUncShare@4
   inputs: 
      # Required arguments
      tfsUri: 
@@ -92,13 +92,13 @@ Gets the contents of a remote TFS server build's drop location
     - **Type:** string 
     - **Required:** true
     - **Default (if defined):** $(SYSTEM.ARTIFACTSDIRECTORY)
-## XmlFileUpdateTask V3
+## XmlFileUpdateTask V4
 Update an attribute in an Xml file based on XPath filter 
 ### YAML snippet 
 ``````
 # Update XML file attribute
 # Description - Update an attribute in an Xml file based on XPath filter
-- task: XmlFileUpdateTask@3
+- task: XmlFileUpdateTask@4
   inputs: 
      # Required arguments
      filename: 
