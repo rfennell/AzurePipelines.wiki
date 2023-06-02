@@ -176,11 +176,11 @@ Applies a version to a APPX manifest based on the build number. Based on Microso
     - **Required:** true
     - **Default (if defined):** OutputedVersion
 ## VersionAssemblies V3
-Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
+Applies a version to a .NET Framework assembly (4.8 and earlier) via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
-# Version .NET Assemblies
-# Description - Applies a version to a .NET assembly via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+# Version .NET Framework Assemblies
+# Description - Applies a version to a .NET Framework assembly (4.8 and earlier) via the assemblyinfo.cs or .vb files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionAssemblies@3
   inputs: 
      # Required arguments
@@ -287,11 +287,11 @@ Applies specified version number to all dacpac files in target folder
     - **Required:** true
     - **Default (if defined):** OutputedVersion
 ## VersionDotNetCoreAssemblies V3
-Applies a version to a .NET Core assembly via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
+Applies a version to a .NET Assemblies (Core/5/6 and later) via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview 
 ### YAML snippet 
 ``````
-# Version .NET Core Assemblies
-# Description - Applies a version to a .NET Core assembly via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
+# Version .NET Assemblies (Core/5/6 and later)
+# Description - Applies a version to a .NET Assemblies (Core/5/6 and later) via the .csproj files based on the build number. Based on Microsoft sample from https://msdn.microsoft.com/Library/vs/alm/Build/overview
 - task: VersionDotNetCoreAssemblies@3
   inputs: 
      # Required arguments
