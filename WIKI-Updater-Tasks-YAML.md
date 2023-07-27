@@ -19,7 +19,7 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
      gitname: 
      gitemail: 
      localpath: $(System.DefaultWorkingDirectory)\repo
-     mode: Pull
+     RetryMode: Pull
 ``````
 ### Arguments 
 - **Argument:** repo
@@ -119,7 +119,7 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 5
-- **Argument:** mode
+- **Argument:** RetryMode
     - **Description:** The Git command used to refresh the cloned repo if the push fails and a retry occurs.
     - **Type:** pickList 
     - **Required:** true
@@ -143,7 +143,7 @@ A tools to update or create a file in a WIKI based in a Git repo
      gitname: 
      gitemail: 
      localpath: $(System.DefaultWorkingDirectory)\repo
-     mode: Pull
+     RetryMode: Pull
 ``````
 ### Arguments 
 - **Argument:** repo
@@ -289,7 +289,7 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
-- **Argument:** mode
+- **Argument:** RetryMode
     - **Description:** The Git command used to refresh the cloned repo if the push fails and a retry occurs.
     - **Type:** pickList 
     - **Required:** true
