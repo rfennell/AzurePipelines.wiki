@@ -30,7 +30,7 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Required:** false
     - **Default (if defined):** 
 - **Argument:** singleFile
-    - **Description:** Name of the single file to be exported, default is empty i.e. whole repo is exported e.g. myfile.md
+    - **Description:** Single file to export. Can be set as either a relative path to a file in the `localPath` or `RootExportPath` folder e.g. page.md or as fully specified path. If not set the whole WIKI is exported based on the structure details the `.order` file in the root of the repo
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
@@ -40,7 +40,7 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Required:** true
     - **Default (if defined):** $(System.DefaultWorkingDirectory)\repo
 - **Argument:** rootExportPath
-    - **Description:** The path to the root of the cloned the repo if exporting the whole repo, a folder within the repo to export part of the repo or finally the folder containing a single file to export. For this final option the filename must be specified below
+    - **Description:** If not set, this defaults to the path of the root of the cloned the repo. It can be set to a folder within the cloned repo export only part of the repo. If only a single file is required the a filename can be specified using the singleFile parameter
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
