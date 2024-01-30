@@ -202,6 +202,16 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** true
+- **Argument:** getPRDetailsRepositoryId
+    - **Description:** Helps improving performance during Get PR details step by filtering only the PRs of specific Azure DevOps Git repo (Default to not set i.e. search all repos)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
+- **Argument:** getPRDetailsRefName
+    - **Description:** Helps improving performance during Get PR details step by filtering only the PRs merged into specified branch e.g. refs/heads/main (Default to not set i.e. search all branches)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** getTestedBy
     - **Description:** If true any Test Case WIs linked to associated WIs by a 'Tested By' relation will be added to the 'testedByWorkItems' array (Default true)
     - **Type:** boolean 
