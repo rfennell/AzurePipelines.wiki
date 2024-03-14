@@ -9,17 +9,17 @@ Convert Sarif file to JUnit
 - task: Sarif2JUnitConverterTask@1
   inputs: 
      # Required arguments
-     sarifFile: in.sarif
-     junitFile: out.junit
+     sarifFile: 
+     junitFile: 
 ``````
 ### Arguments 
 - **Argument:** sarifFile
     - **Description:** The source file to convert
     - **Type:** string 
     - **Required:** true
-    - **Default (if defined):** in.sarif
+    - **Default (if defined):** 
 - **Argument:** junitFile
     - **Description:** The output converted file.
     - **Type:** string 
     - **Required:** true
-    - **Default (if defined):** out.junit
+    - **Default (if defined):** 
