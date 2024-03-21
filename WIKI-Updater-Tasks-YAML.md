@@ -1,12 +1,12 @@
 # WIKI Updater Tasks 
 The 'WIKI Updater Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
-## WikiFolderUpdaterTask V2
+## WikiFolderUpdaterTask V3
 A tools to update or create a set of files in a folder in WIKI based in a Git repo  
 ### YAML snippet 
 ``````
 # Git based WIKI Folder Updater from Black Marble
 # Description - A tools to update or create a set of files in a folder in WIKI based in a Git repo 
-- task: WikiFolderUpdaterTask@2
+- task: WikiFolderUpdaterTask@3
   inputs: 
      # Required arguments
      repo: 
@@ -124,13 +124,13 @@ A tools to update or create a set of files in a folder in WIKI based in a Git re
     - **Type:** pickList 
     - **Required:** true
     - **Default (if defined):** Pull
-## WikiUpdaterTask V2
+## WikiUpdaterTask V3
 A tools to update or create a file in a WIKI based in a Git repo  
 ### YAML snippet 
 ``````
 # Git based WIKI Single File Updater from Black Marble
 # Description - A tools to update or create a file in a WIKI based in a Git repo 
-- task: WikiUpdaterTask@2
+- task: WikiUpdaterTask@3
   inputs: 
      # Required arguments
      repo: 
