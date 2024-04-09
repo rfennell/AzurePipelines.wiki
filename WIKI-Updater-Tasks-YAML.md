@@ -267,6 +267,7 @@ A tools to update or create a file in a WIKI based in a Git repo
      gitname: 
      gitemail: 
      localpath: $(System.DefaultWorkingDirectory)\repo
+     RetryMode: Pull
 ``````
 ### Arguments 
 - **Argument:** repo
@@ -361,6 +362,11 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** sslBackend
+    - **Description:** Set the http.sslbackend header option (InjectExtraHeader must be set true)
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** retries
     - **Description:** The number of times to retry if a push fails. After a failed push a pull is run prior to the next attempt, default of 5
     - **Type:** string 
@@ -392,11 +398,26 @@ A tools to update or create a file in a WIKI based in a Git repo
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** orderFilePath
+    - **Description:** The path to the folder containing the .order file to update. If empty the .order file in the root of the WIKI will be used.
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** prependEntryToOrderFile
     - **Description:** If updateOrderFile is set to true, this parameter control whether the new entry is appended (when this is set to false) or prepending (when this is set to true)
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** injecttoc
+    - **Description:** If true will replace the existing [[_TOC_]] entry in an updated and pre-pended WIKI page with a new one at the top of the revised file (Default: False)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** False
+- **Argument:** RetryMode
+    - **Description:** The Git command used to refresh the cloned repo if the push fails and a retry occurs.
+    - **Type:** pickList 
+    - **Required:** true
+    - **Default (if defined):** Pull
 ## WikiUpdaterTask V3
 A tools to update or create a file in a WIKI based in a Git repo  
 ### YAML snippet 
