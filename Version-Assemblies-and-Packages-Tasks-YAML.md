@@ -334,6 +334,11 @@ Applies a version to a .NET Assemblies (Core/5/6 and later) via the .csproj file
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** Microsoft.NET.Sdk
+- **Argument:** ExcludePaths
+    - **Description:** A comma separated list of paths to exclude when matching .csproj file or directory.build.props files e.g. MyProject1, MyProject2
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
 - **Argument:** Field
     - **Description:** The version field to update, if blank all version fields are updated usually <version>1.1.1.1</version>.
     - **Type:** string 
