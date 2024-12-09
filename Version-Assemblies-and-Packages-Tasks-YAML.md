@@ -242,6 +242,7 @@ Applies specified version number to all dacpac files in target folder
      InjectVersion: False
      VersionRegex: \d+\.\d+\.\d+\.\d+
      OutputVersion: OutputedVersion
+     SkipDacPac: False
 ``````
 ### Arguments 
 - **Argument:** Path
@@ -280,6 +281,11 @@ Applies specified version number to all dacpac files in target folder
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** SkipDacPac
+    - **Description:** Skip checking for DACPAC files, only consider .SQLPROJ files
+    - **Type:** boolean 
+    - **Required:** true
+    - **Default (if defined):** False
 #### Output  
 - **Argument:** OutputVersion
     - **Description:** The actual version number extracted and used from the build number.
