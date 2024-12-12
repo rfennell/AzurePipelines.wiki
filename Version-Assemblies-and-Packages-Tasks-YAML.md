@@ -580,6 +580,11 @@ Applies specified version number to one or more PowerShell modules in a target f
     - **Type:** boolean 
     - **Required:** true
     - **Default (if defined):** False
+- **Argument:** recurse
+    - **Description:** Recurse when searching for PSD1 files
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** True
 - **Argument:** VersionRegex
     - **Description:** Regular expression filter build number from name.
     - **Type:** string 
