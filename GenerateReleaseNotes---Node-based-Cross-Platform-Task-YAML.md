@@ -212,6 +212,11 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
+- **Argument:** matchPRsByMergeCommit
+    - **Description:** If true, matches PRs using only Merge Commit IDs, if false matches PRs using any Commit IDs (Default true)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** true
 - **Argument:** getTestedBy
     - **Description:** If true any Test Case WIs linked to associated WIs by a 'Tested By' relation will be added to the 'testedByWorkItems' array (Default true)
     - **Type:** boolean 
