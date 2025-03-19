@@ -1,11 +1,11 @@
 # DevTest Lab Tasks 
 The 'DevTest Lab Tasks' package contains the following tasks. The table show the possible variables that can be used in YAML Azure DevOps Pipeline configurations 
 ## DevTestLabsStartVm V1
-Start a DevTest Labs VM 
+[Deprecated] Consider using the AzureCLI@2 task and the 'az lab vm' to start a DevTest Labs VM 
 ### YAML snippet 
 ``````
 # Start a DevTest Labs VM
-# Description - Start a DevTest Labs VM
+# Description - [Deprecated] Consider using the AzureCLI@2 task and the 'az lab vm' to start a DevTest Labs VM
 - task: DevTestLabsStartVm@1
   inputs: 
      # Required arguments
@@ -24,11 +24,11 @@ Start a DevTest Labs VM
     - **Required:** true
     - **Default (if defined):** $(labVMId)
 ## DevTestLabsStopVm V1
-Stop a DevTest Labs VM 
+[Deprecated] Consider using the AzureCLI@2 task and the 'az lab vm' to stop a DevTest Labs VM 
 ### YAML snippet 
 ``````
 # Stop a DevTest Labs VM
-# Description - Stop a DevTest Labs VM
+# Description - [Deprecated] Consider using the AzureCLI@2 task and the 'az lab vm' to stop a DevTest Labs VM
 - task: DevTestLabsStopVm@1
   inputs: 
      # Required arguments
