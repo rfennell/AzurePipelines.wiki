@@ -8,7 +8,6 @@
 #### Currently Supported
 - [Artifact PR Description](https://github.com/rfennell/AzurePipelines/wiki/ArtifactDescription-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/ArtifactDescription-Tasks-YAML)
 - [Build utilities tasks](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/BuildTasks-Task-YAML)
-- [DevTest Lab Tasks](https://github.com/rfennell/AzurePipelines/wiki/DevTestLabs) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/DevTestLabs-YAML)
 - [File Utilities tasks](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/File-Copier-Tasks-YAML)
 - [GenerateReleaseNotes task (Newer Typescript/Node.JS Based)](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes---Node-based-Cross-Platform-Task-YAML)
 - [Sarif to JUnit Converter task](https://github.com/rfennell/AzurePipelines/wiki/Sarif-JUnit-Converter-Task) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/Sarif-JUnit-Converter-Task-YAML)
@@ -18,6 +17,7 @@
 - [YAML Generator tasks](https://github.com/rfennell/AzurePipelines/wiki/YAML-Documentation-Tasks) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/YAML-Documentation-Tasks-YAML)
 
 #### Deprecated
+- [DevTest Lab Tasks](https://github.com/rfennell/AzurePipelines/wiki/DevTestLabs) - [YAML Usage](https://github.com/rfennell/AzurePipelines/wiki/DevTestLabs-YAML)
 - [GenerateReleaseNotes task (Original PowerShell Based](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/GenerateReleaseNotes--Tasks-YAML) - recommended replacement is my [Node Based GenerateReleaseNotes task](https://marketplace.visualstudio.com/items?itemName=richardfennellBM.BM-VSTS-XplatGenerateReleaseNotes)
 - [Pester task](https://github.com/rfennell/vNextBuild/wiki/Pester-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/Pester-Task-YAML) -  has been replaced by the [official extension from the Pester organisation](https://marketplace.visualstudio.com/items?itemName=Pester.PesterRunner)
 - [StyleCop Runner task](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task) - [YAML Usage](https://github.com/rfennell/vNextBuild/wiki/StyleCop-Runner-Task-YAML) - deprecated as [StyleCop is not longer being update](https://github.com/StyleCop/StyleCop)
