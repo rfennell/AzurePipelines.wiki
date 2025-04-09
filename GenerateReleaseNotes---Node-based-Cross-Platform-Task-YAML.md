@@ -212,16 +212,16 @@ Generates a release notes file in a format of your choice from the build or rele
     - **Type:** string 
     - **Required:** false
     - **Default (if defined):** 
-- **Argument:** matchPRsByMergeCommit
-    - **Description:** If true, matches PRs using only Merge Commit IDs, if false matches PRs using any Commit IDs (Default true)
-    - **Type:** boolean 
-    - **Required:** false
-    - **Default (if defined):** true
 - **Argument:** getTestedBy
     - **Description:** If true any Test Case WIs linked to associated WIs by a 'Tested By' relation will be added to the 'testedByWorkItems' array (Default true)
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** true
+- **Argument:** recursivelyCheckConsumedArtifacts
+    - **Description:** If true the task will check all consumed artifacts for changes between the current and last successful build. This is a recursive check, so if the artifact is a pipeline then all the consumed artifacts of that pipeline are also checked. (Default false)
+    - **Type:** boolean 
+    - **Required:** false
+    - **Default (if defined):** false
 #### Handlebars  
 - **Argument:** customHandlebarsExtensionCodeAsFile
     - **Description:** A file with custom Handlebars extension written as a JavaScript module e.g. module.exports = {foo() {return 'Returns foo';}};
