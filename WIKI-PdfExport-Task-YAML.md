@@ -178,7 +178,12 @@ A wrapper for the [AzureDevOps.WikiPDFExport](https://github.com/MaxMelcher/Azur
     - **Required:** false
     - **Default (if defined):** $(Agent.TempDirectory)
 - **Argument:** usePreRelease
-    - **Description:** If set to true pre-release version of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) tool will be used
+    - **Description:** The usePreRelease option is no longer used, it has been replaced by desiredVersion.
     - **Type:** boolean 
     - **Required:** false
     - **Default (if defined):** False
+- **Argument:** desiredVersion
+    - **Description:** Set to a release tag, if not set latest will use version of the [AzureDevOps.WikiPDFExport tool](https://github.com/MaxMelcher/AzureDevOps.WikiPDFExport) tool will be used
+    - **Type:** string 
+    - **Required:** false
+    - **Default (if defined):** 
